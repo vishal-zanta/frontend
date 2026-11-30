@@ -17,10 +17,11 @@ import useGetRoles from "@/hooks/query/useGetRoles";
 import { useGetUsers } from "@/pages/admin/user-management/hooks";
 import BlockWiseSection from "./components/BlockWiseSection.jsx";
 import FieldVisitChartSection from "./components/FieldVisitChartSection.jsx";
+import moment from "moment";
 
 export default function AdminDashboard() {
   const { t } = useLanguage();
-  const [period, setPeriod] = useState("daily");
+  const [period, setPeriod] = useState("weekly");
   const [dateRange, setDateRange] = useState({});
   const [filters, setFilters] = useState({});
 
@@ -69,9 +70,9 @@ export default function AdminDashboard() {
   // ];
 
   const params = {
-    period: period !== "custom" ? period : undefined,
-    ...(dateRange?.from && { fromDate: dateRange.from }),
-    ...(dateRange?.to && { toDate: dateRange.to }),
+    filter: period !== "custom" ? period : undefined,
+    ...(dateRange?.from && { fromDate: moment(dateRange.from).format("YYYY-MM-DD")}),
+    ...(dateRange?.to && { toDate: moment(dateRange.to).format("YYYY-MM-DD") }),
     ...filters,
   };
 
@@ -96,6 +97,13 @@ export default function AdminDashboard() {
           // setFilters={setFilters}
           // filterOptions={filterOptions}
           boxClassName={"flex-wrap sm:flex-nowrap"}
+          optionsView={{
+            daily: false,
+            monthly: true,
+            weekly: true,
+            yearly: true,
+          }}
+          
         />
       </div>
       {/* Header */}
@@ -146,11 +154,14 @@ export default function AdminDashboard() {
         {/* Channel Modes & Seasonal Complaints */}
         <ModesAndSocialSection
           modeData={dashboardData?.charts?.bySource}
-          seasonalData={dashboardData?.charts?.bySeasonalType}
+          seasonalData={dashboardData?.charts?.seasonalComplaints?.bySeasonalType}
         />
 
         {/* Grievance Nature & Location Distribution Section */}
-        <NatureAndLocationSection />
+        <NatureAndLocationSection
+          natureData={dashboardData?.charts?.seasonalComplaints?.byGrievanceType}
+          locationData={dashboardData?.charts?.geographicDistribution}
+        />
       </LoaderErrWrapper>
 
       {/* Recent Complaints Table */}

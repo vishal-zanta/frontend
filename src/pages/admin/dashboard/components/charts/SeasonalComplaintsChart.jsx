@@ -7,15 +7,10 @@ export default function SeasonalComplaintsChart({ data }) {
   const { t } = useLanguage();
 
   const seasonalTypeOptions = [
-    { label: t("Floods", "बाढ़"), value: "floods", defaultCount: 1850 },
-    { label: t("Summer", "गर्मी"), value: "summer", defaultCount: 2420 },
-    { label: t("Rain", "बारिश"), value: "rain", defaultCount: 1230 },
+    { label: t("Floods", "बाढ़"), value: "floods" },
+    { label: t("Summer", "गर्मी"), value: "summer" },
+    { label: t("Rain", "बारिश"), value: "rain" },
   ];
-
-  const dummyData = seasonalTypeOptions.map((item) => ({
-    season: item.label,
-    complaints: item.defaultCount,
-  }));
 
   const chartData =
     data && data.length > 0
@@ -35,7 +30,7 @@ export default function SeasonalComplaintsChart({ data }) {
             d._id,
           complaints: d.count ?? d.complaints ?? d.value ?? 0,
         }))
-      : dummyData;
+      : [];
 
   return (
     <ChartCard

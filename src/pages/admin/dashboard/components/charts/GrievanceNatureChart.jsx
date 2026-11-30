@@ -6,26 +6,13 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function GrievanceNatureChart({ data }) {
   const { t } = useLanguage();
 
-  const dummyData = [
-    {
-      nature: t("Suggestion", "सुझाव"),
-      complaints: 420,
-    },
-    {
-      nature: t("Enquiry", "पूछताछ"),
-      complaints: 850,
-    },
-    {
-      nature: t("Request", "अनुरोध"),
-      complaints: 1240,
-    },
-    {
-      nature: t("Complaint", "शिकायत"),
-      complaints: 2180,
-    },
-  ];
-
-  const chartData = data && data.length > 0 ? data : dummyData;
+  const chartData =
+    data && data.length > 0
+      ? data.map((d) => ({
+          nature: d.nature || d.name || d.label || d._id || "-",
+          complaints: d.complaints ?? d.count ?? d.value ?? 0,
+        }))
+      : [];
 
   return (
     <ChartCard

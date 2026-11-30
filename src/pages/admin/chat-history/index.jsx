@@ -29,7 +29,7 @@ const ChatHistory = () => {
 
   const { data, isLoading, error } = useGetChats(
     [page, limit, startDate, endDate],
-    { page, limit, fromDate: startDate, toData: endDate },
+    { page, limit, fromDate: startDate, toDate: endDate },
   );
   const docs = data?.data?.data?.docs || [];
   const pagination = data?.data?.data?.pagination;

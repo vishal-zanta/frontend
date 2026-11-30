@@ -19,7 +19,7 @@ export default function StatsCards({
   analyticsData,
   isLoading,
   error,
-  period = "weekly"
+  period = "weekly",
 }) {
   const { t } = useLanguage();
   const navigate = useNavigate();
@@ -31,13 +31,11 @@ export default function StatsCards({
   const pending = current.pending ?? 0;
   const resolved = current.resolved ?? 0;
   const slaBreached =
-    current.slaBreachIn48Hours ??
-    current.slaBreachNext48Hrs ??
-    current.slaBreachedIn48Hours ??
-    current.slaBreached ??
+    current.slaBreachNext48Hours ??
     0;
 
-  const slaPercentage = apiData.slaPercentage ?? current.slaPercentage ?? "98.5%";
+  const slaPercentage =
+   Number( apiData?.withinSlaPercentage) ??  "N/A";
   const avgResolution = apiData.avgResolution ?? current.avgResolution ?? "14h";
   const rating = apiData.rating ?? current.rating ?? "4.8/5";
 
@@ -46,21 +44,21 @@ export default function StatsCards({
     previous.totalAssigned,
     false,
     t,
-    period
+    period,
   );
   const pendingTrend = getTrendProps(
     current.pending,
     previous.pending,
     false,
     t,
-    period
+    period,
   );
   const resolvedTrend = getTrendProps(
     current.resolved,
     previous.resolved,
     false,
     t,
-    period
+    period,
   );
   const previousSlaBreached =
     previous.slaBreachIn48Hours ??
@@ -68,7 +66,13 @@ export default function StatsCards({
     previous.slaBreachedIn48Hours ??
     previous.slaBreached ??
     0;
-  const slaTrend = getTrendProps(slaBreached, previousSlaBreached, true, t, period);
+  const slaTrend = getTrendProps(
+    slaBreached,
+    previousSlaBreached,
+    true,
+    t,
+    period,
+  );
 
   return (
     <LoaderErrWrapper isLoading={isLoading} error={error}>
@@ -87,9 +91,7 @@ export default function StatsCards({
           value={pending}
           color="amber"
           onClick={() =>
-            navigate(
-              "/officer/complaints?filter.status=IN_PROGRESS,REOPENED",
-            )
+            navigate("/officer/complaints?filter.status=IN_PROGRESS,REOPENED")
           }
           {...pendingTrend}
         />
@@ -98,11 +100,7 @@ export default function StatsCards({
           label={t("Resolved", "समाधान की गई")}
           value={resolved}
           color="green"
-          onClick={() =>
-            navigate(
-              "/officer/complaints?filter.status=RESOLVED",
-            )
-          }
+          onClick={() => navigate("/officer/complaints?filter.status=RESOLVED")}
           {...resolvedTrend}
         />
         <StatCard
@@ -119,7 +117,7 @@ export default function StatsCards({
         <StatCard
           icon={Percent}
           label={t("Within SLA %", "एस.एल.ए. प्रतिशत (%)")}
-          value={slaPercentage}
+          value={slaPercentage+"%"}
           color="emerald"
         />
         <StatCard
@@ -143,5 +141,3 @@ export default function StatsCards({
     </LoaderErrWrapper>
   );
 }
-
-
