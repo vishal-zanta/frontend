@@ -166,12 +166,12 @@ export function ComplaintId({ id, className = "", complaint }) {
   );
 }
 
-export function CallId({ id, className = "" }) {
+export function CallId({ id, className = "", isPopup=false }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button
-        onClick={() => setOpen(true)}
+        onClick={() =>{ isPopup&&  setOpen(true)}}
         className={`font-mono text-primary hover:underline cursor-pointer ${className}`}
       >
         {id}

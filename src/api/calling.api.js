@@ -52,6 +52,10 @@ export const getAgentStatus = async () => {
   return instance.get("/telephony/agent/status");
 };
 
+export const getAgentLiveStatus = async (agentId) => {
+  return instance.get(`/telephony/agent/${agentId}/live-status`);
+};
+
 export const patchCallEvidence = async (id, data) => {
   return instance.patch(`/calls/${id}/evidence`, data);
 };

@@ -152,7 +152,7 @@ export default function IncomingCall() {
             />
           )}
 
-          <AgentLiveBoard agents={CRM_AGENTS} />
+          <AgentLiveBoard />
         </div>
       </div>
     </div>

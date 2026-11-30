@@ -127,16 +127,3 @@ export const getAgentStatusBadgeClass = (status = "") => {
   }
   return "bg-muted/50 text-muted-foreground border-border";
 };
-
-export const getAgentCardBorderClass = (status = "") => {
-  if (status === "Available") {
-    return "border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-950/20";
-  }
-  if (status === "On Call") {
-    return "border-amber-500/20 bg-amber-500/5 dark:bg-amber-950/20";
-  }
-  if (status === "Break") {
-    return "border-purple-500/20 bg-purple-500/5 dark:bg-purple-950/20";
-  }
-  return "border-border bg-muted/40";
-};

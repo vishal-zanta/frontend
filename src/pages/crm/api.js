@@ -8,3 +8,11 @@ export const getCCETracking = (params) => {
   return instance.get("/users/cce-tracking", { params });
 };
 
+export const getCallsScorecard = (params) => {
+  return instance.get("/calls/scorecard", { params });
+};
+
+export const getSupervisorTeam = (params) => {
+  return instance.get("/users/supervisor-team", { params });
+};
+
