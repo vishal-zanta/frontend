@@ -5,6 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 export default function PeakHourChart({ data, xKey, peakHour }) {
   const { t } = useLanguage();
+  console.log({data,peakHour})
   return (
     <ChartCard
       title={t("Peak Hour Analysis", "पीक आवर्स का विश्लेषण")}

@@ -37,7 +37,7 @@ export default function TimeRangeFilter({
   }, [dateRange, popoverOpen]);
 
   const options = [
-    { id: "daily", label: t("Today", "आज"), sub: "vs yesterday", view: optionsView.daily },
+    { id: "today", label: t("Today", "आज"), sub: "vs yesterday", view: optionsView.daily },
     { id: "weekly", label: t("This Week", "इस सप्ताह"), sub: "vs last week", view: optionsView.weekly },
     { id: "monthly", label: t("This Month", "इस महीने"), sub: "vs last month", view: optionsView.monthly },
     { id: "yearly", label: t("This Year", "इस साल"), sub: "vs last year", view: optionsView.yearly }

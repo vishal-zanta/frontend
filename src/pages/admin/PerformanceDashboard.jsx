@@ -23,7 +23,7 @@ import { useAuth } from "@/context/AuthContext";
 export default function PerformanceDashboard() {
   const { t } = useLanguage();
   const { profiledata } = useAuth();
-  const [period, setPeriod] = useState("daily");
+  const [period, setPeriod] = useState("today");
   const [dateRange, setDateRange] = useState({});
   const [filters, setFilters] = useState({});
 
@@ -76,7 +76,7 @@ export default function PerformanceDashboard() {
     },
   ];
   const sub =
-    period === "daily"
+    period === "today"
       ? t("vs yesterday", "बनाम कल")
       : period === "weekly"
         ? t("vs last week", "बनाम पिछला सप्ताह")

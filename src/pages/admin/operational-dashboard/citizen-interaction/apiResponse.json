@@ -1,0 +1,69 @@
+{
+  "filter": "today",
+  "dateRange": {
+    "fromDate": "2026-12-02",
+    "toDate": "2026-12-02"
+  },
+  "metrics": {
+    "currentPeriod": {
+      "totalInteractions": 2,
+      "uniqueCitizens": 2,
+      "repeat": 0,
+      "satisfaction": 0,
+      "feedbackCount": 0
+    },
+    "previousPeriod": {
+      "totalInteractions": 1,
+      "uniqueCitizens": 1,
+      "repeat": 0,
+      "satisfaction": 0,
+      "feedbackCount": 0
+    }
+  },
+  "charts": {
+    "byService": [
+      {
+        "_id": "6aae827218b90b863195b11e",
+        "count": 1,
+        "name": "Leakage in Pipe",
+        "titleHindi": "पाइप में लीकेज/रिसाव"
+      },
+      {
+        "_id": "6aae827218b90b863195b115",
+        "count": 1,
+        "name": "Open Manholes",
+        "titleHindi": "खुले/बिना ढके मैनहोल की समस्या"
+      }
+    ],
+    "bySource": [
+      {
+        "_id": "6a673d4c39d3ba640dabea04",
+        "name": "Voice",
+        "volume": 1,
+        "satisfaction": 0,
+        "feedbackCount": 0
+      },
+      {
+        "_id": "6a673d4b39d3ba640dabe9fb",
+        "name": "Website",
+        "volume": 1,
+        "satisfaction": 0,
+        "feedbackCount": 0
+      },
+      {
+        "_id": "6a673d4c39d3ba640dabea05",
+        "name": "Chat Bot",
+        "volume": 0,
+        "satisfaction": 0,
+        "feedbackCount": 0
+      },
+      {
+        "_id": "6a95928de97606252c2dbac6",
+        "name": "Email",
+        "volume": 0,
+        "satisfaction": 0,
+        "feedbackCount": 0
+      }
+    ]
+  }
+}

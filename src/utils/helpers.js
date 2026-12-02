@@ -335,7 +335,7 @@ export function getDateInfo({ period, dateRange } = {}) {
       break;
     }
 
-    case "daily":
+    case "today":
       start = moment().startOf("day");
       end = moment().endOf("day");
       break;

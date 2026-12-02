@@ -3,6 +3,7 @@ import { ChartCard } from "@/components/ChartCard";
 import ComplaintMap from "@/components/ComplaintMap";
 import ExportButton from "@/components/ExportButton";
 import { useLanguage } from "@/context/LanguageContext";
+import { getEntityLabel } from "@/utils/helpers";
 
 const districtExportColumns = [
   { key: "_id", label: "District" },
@@ -15,7 +16,7 @@ const districtExportColumns = [
 
 export default function MapAndDistrictSection({ districtData }) {
   const { t } = useLanguage();
-  let dataList =( districtData || []).map(v=> ({...v, _id : v.name}));
+  let dataList =( districtData || []).map(v=> ({...v, _id :getEntityLabel(v, t)}));
 
   return (
     <div className="space-y-6">
@@ -59,7 +60,7 @@ export default function MapAndDistrictSection({ districtData }) {
             <tbody className="divide-y divide-border">
               {dataList.map((d, i) => (
                 <tr key={i} className="hover:bg-muted/30">
-                  <td className="px-3 py-2 font-medium">{d.name || "-"}</td>
+                  <td className="px-3 py-2 font-medium">{getEntityLabel(d) || "-"}</td>
                   <td className="px-3 py-2 text-right font-semibold">
                     {(d.total || 0).toLocaleString("en-IN")}
                   </td>

@@ -2,6 +2,7 @@ import React from "react";
 import { ChartCard } from "@/components/ChartCard";
 import { BarChartCard } from "@/components/Charts";
 import { useLanguage } from "@/context/LanguageContext";
+import { getEntityLabel } from "@/utils/helpers";
 
 export default function GrievanceNatureChart({ data }) {
   const { t } = useLanguage();
@@ -9,8 +10,8 @@ export default function GrievanceNatureChart({ data }) {
   const chartData =
     data && data.length > 0
       ? data.map((d) => ({
-          nature: d.nature || d.name || d.label || d._id || "-",
-          complaints: d.complaints ?? d.count ?? d.value ?? 0,
+          nature: t(d?.name , d?.titleHindi) ,
+          complaints: d?.count,
         }))
       : [];
 

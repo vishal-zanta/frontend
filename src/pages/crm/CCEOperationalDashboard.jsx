@@ -18,7 +18,7 @@ import { useGetUsers } from "@/pages/admin/user-management/hooks";
 export default function CCEOperationalDashboard() {
   const { t } = useLanguage();
   const { rolesMap } = useAuth();
-  const [period, setPeriod] = useState("daily");
+  const [period, setPeriod] = useState("today");
   const [dateRange, setDateRange] = useState({});
   const [filters, setFilters] = useState({
     users: "",

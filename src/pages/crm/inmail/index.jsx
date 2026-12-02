@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import moment from "moment";
 import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import { useLanguage } from "@/context/LanguageContext";
@@ -59,12 +60,14 @@ export default function Inmail() {
       params.period = period;
     }
     if (dateRange?.from) {
-      params.fromDate = dateRange.from;
-      params.startDate = dateRange.from;
+      const formattedFrom = moment(dateRange.from).format("YYYY-MM-DD");
+      params.fromDate = formattedFrom;
+      params.startDate = formattedFrom;
     }
     if (dateRange?.to) {
-      params.toDate = dateRange.to;
-      params.endDate = dateRange.to;
+      const formattedTo = moment(dateRange.to).format("YYYY-MM-DD");
+      params.toDate = formattedTo;
+      params.endDate = formattedTo;
     }
 
     return params;
@@ -76,12 +79,14 @@ export default function Inmail() {
       params.period = period;
     }
     if (dateRange?.from) {
-      params.fromDate = dateRange.from;
-      params.startDate = dateRange.from;
+      const formattedFrom = moment(dateRange.from).format("YYYY-MM-DD");
+      params.fromDate = formattedFrom;
+      params.startDate = formattedFrom;
     }
     if (dateRange?.to) {
-      params.toDate = dateRange.to;
-      params.endDate = dateRange.to;
+      const formattedTo = moment(dateRange.to).format("YYYY-MM-DD");
+      params.toDate = formattedTo;
+      params.endDate = formattedTo;
     }
     return params;
   }, [period, dateRange]);

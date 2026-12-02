@@ -21,8 +21,9 @@ export default function SeasonalComplaintsChart({ data }) {
                 opt.value === d.value ||
                 opt.value === d.seasonalType ||
                 opt.value === d._id ||
+                opt.value === d?.type || 
                 opt.label === d.name ||
-                opt.label === d.label
+                opt.label === d.label 
             )?.label ||
             d.name ||
             d.label ||
