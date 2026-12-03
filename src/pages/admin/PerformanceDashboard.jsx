@@ -155,6 +155,37 @@ export default function PerformanceDashboard() {
   const rankings = apiData?.officerRankingReport?.rankings || [];
   const topOfficer = rankings[0] || null;
 
+  const escalationColors = [
+    "#1d4ed8",
+    "#f59e0b",
+    "#ef4444",
+    "#a855f7",
+    "#22c55e",
+    "#0ea5e9",
+  ];
+  const escalationLevelsData = (charts.escalationLevels || []).map(
+    (item, idx) => ({
+      name: item.label || `${item.fromLevel || ""} → ${item.toLevel || ""}`,
+      value: item.count ?? 0,
+      color: escalationColors[idx % escalationColors.length],
+    }),
+  );
+
+  const escalationByCategoryData = (
+    charts.escalationByServiceCategory || []
+  ).map((item) => ({
+    category: t(
+      item.serviceName || item.name || "-",
+      item.nameHindi || item.titleHindi || item.serviceName || item.name || "-",
+    ),
+    escalations: item.escalatedCount ?? item.count ?? 0,
+  }));
+
+  const agingAnalysisData = (charts.agingAnalysis || []).map((item) => ({
+    range: item.label || item.key || "-",
+    count: item.count ?? 0,
+  }));
+
   return (
     // <PortalLayout role="superadmin">
     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
@@ -308,15 +339,7 @@ export default function PerformanceDashboard() {
             "वृद्धि स्तर द्वारा विवरण",
           )}
         >
-          <PieChartCard
-            data={ESCALATION_DATA.map((e) => ({
-              name: e.level,
-              value: e.count,
-              color: ["#1d4ed8", "#f59e0b", "#ef4444", "#a855f7"][
-                ESCALATION_DATA.indexOf(e)
-              ],
-            }))}
-          />
+          <PieChartCard data={escalationLevelsData} />
         </ChartCard>
         <ChartCard
           title={t(
@@ -326,7 +349,7 @@ export default function PerformanceDashboard() {
           subtitle={t("Escalation rate per service", "प्रति सेवा वृद्धि दर")}
         >
           <BarChartCard
-            data={ESCALATION_BY_CATEGORY}
+            data={escalationByCategoryData}
             xKey="category"
             bars={[
               {
@@ -349,7 +372,7 @@ export default function PerformanceDashboard() {
         )}
       >
         <BarChartCard
-          data={AGING_ANALYSIS}
+          data={agingAnalysisData}
           xKey="range"
           bars={[
             {
