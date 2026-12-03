@@ -24,6 +24,7 @@ import {
   useGetCallVolumeTraffic,
   useGetGrievanceManagement,
   useGetCitizenInteraction,
+  useGetSlaPerformance,
 } from "./hooks";
 import TimeRangeFilter from "@/components/TimeRangeFilter";
 
@@ -154,6 +155,20 @@ export default function OperationalDashboard() {
   } = useGetCitizenInteraction(filterParams, {
     enabled: tab === "citizen-interaction",
   });
+
+  const {
+    data: slaData,
+    isLoading: slaLoading,
+    error: slaError,
+  } = useGetSlaPerformance(
+    {
+      ...filterParams,
+      ...(filters.department && { department: filters.department }),
+    },
+    {
+      enabled: tab === "sla-performance",
+    },
+  );
 
   const periodData = {
     daily: {
@@ -294,6 +309,10 @@ export default function OperationalDashboard() {
           pd={pd}
           departmentData={departmentData}
           dateRange={dateRange}
+          slaData={slaData}
+          isLoading={slaLoading}
+          error={slaError}
+          period={period}
         />
       )}
       {tab === "grievance" && (

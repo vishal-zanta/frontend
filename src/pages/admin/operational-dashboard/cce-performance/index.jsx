@@ -15,7 +15,7 @@ export default function CcePerformanceTab({ pd }) {
   return (
     <div className="space-y-6">
       {/* Previous stats cards */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <StatCard
           icon={Users}
           label={t("Active Agents", "सक्रिय एजेंट")}
@@ -34,7 +34,7 @@ export default function CcePerformanceTab({ pd }) {
                   value="4,786"
                   color="purple"
                 />
-        <StatCard
+        {/* <StatCard
           icon={TrendingUp}
           label={t("Avg CSAT", "औसत नागरिक संतुष्टि दर")}
           value="4.3/5"
@@ -49,7 +49,7 @@ export default function CcePerformanceTab({ pd }) {
           trend="up"
           trendValue={`+0.5% (${pd.sub})`}
           sublabel={t("Target: 95%", "लक्ष्य: 95%")}
-        />
+        /> */}
       </div>
 
       {/* New Real-Time & In-Bound Metrics Components */}

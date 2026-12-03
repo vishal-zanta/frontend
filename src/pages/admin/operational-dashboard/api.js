@@ -24,3 +24,13 @@ export const getCitizenInteraction = (params) => {
   });
 };
 
+export const getSlaPerformance = (params) => {
+  return instance.get("/operational-dashboard/sla-performance", { params });
+};
+
+export const getPerformanceDashboard = (params) => {
+  return instance.get("/operational-dashboard/performance-dashboard", {
+    params,
+  });
+};
+

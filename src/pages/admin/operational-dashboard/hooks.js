@@ -5,6 +5,8 @@ import {
   getCallVolumeTraffic,
   getGrievanceManagement,
   getCitizenInteraction,
+  getSlaPerformance,
+  getPerformanceDashboard,
 } from "./api";
 import { QUERY_KEYS } from "@/utils/constants";
 
@@ -45,6 +47,22 @@ export const useGetCitizenInteraction = (params = {}, options = {}) => {
   return useQuery({
     queryKey: ["citizen-interaction", params],
     queryFn: () => getCitizenInteraction(params),
+    ...options,
+  });
+};
+
+export const useGetSlaPerformance = (params = {}, options = {}) => {
+  return useQuery({
+    queryKey: ["sla-performance", params],
+    queryFn: () => getSlaPerformance(params),
+    ...options,
+  });
+};
+
+export const useGetPerformanceDashboard = (params = {}, options = {}) => {
+  return useQuery({
+    queryKey: ["performance-dashboard", params],
+    queryFn: () => getPerformanceDashboard(params),
     ...options,
   });
 };
