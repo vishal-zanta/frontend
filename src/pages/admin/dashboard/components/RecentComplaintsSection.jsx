@@ -11,13 +11,14 @@ import useIsMobile from "@/hooks/useIsMobile";
 import RecentComplaintsCards from "./RecentComplaintsCards";
 import { getEntityLabel } from "@/utils/helpers";
 
-export default function RecentComplaintsSection() {
+export default function RecentComplaintsSection({params= {}}) {
   const { t } = useLanguage();
   const isMobile = useIsMobile();
   const pageProps = usePagination(1);
   const { data, isLoading, error } = useGetComplaintsForCCEandAdmin({
     page: pageProps.page,
     limit: pageProps.limit,
+    ...params,
   });
 
   const complaints = data?.data?.docs || [];

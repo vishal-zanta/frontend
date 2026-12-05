@@ -20,7 +20,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import PortalHome from "./pages/PortalHome";
 import OfficerDashboard from "./pages/officer/officer-dashboard";
 import OfficerComplaints from "./pages/officer/officer-complaints";
-import CRMDashboard from "./pages/crm/CRMDashboard";
+import CRMDashboard from "./pages/crm/crm-dashboard";
 import CRMRaiseComplaint from "./pages/crm/raise-ccm-complaint";
 import CallTracker from "./pages/crm/CallTracker";
 import ShiftManagement from "./pages/crm/shift-management";

@@ -2,30 +2,18 @@ import React from "react";
 import { ChartCard } from "@/components/ChartCard";
 import { BarChartCard } from "@/components/Charts";
 import { useLanguage } from "@/context/LanguageContext";
+import { getEntityLabel } from "@/utils/helpers";
 
 export default function GrievanceNatureChart({ data }) {
   const { t } = useLanguage();
 
-  const dummyData = [
-    {
-      nature: t("Suggestion", "सुझाव"),
-      complaints: 420,
-    },
-    {
-      nature: t("Enquiry", "पूछताछ"),
-      complaints: 850,
-    },
-    {
-      nature: t("Request", "अनुरोध"),
-      complaints: 1240,
-    },
-    {
-      nature: t("Complaint", "शिकायत"),
-      complaints: 2180,
-    },
-  ];
-
-  const chartData = data && data.length > 0 ? data : dummyData;
+  const chartData =
+    data && data.length > 0
+      ? data.map((d) => ({
+          nature: t(d?.name , d?.titleHindi) ,
+          complaints: d?.count,
+        }))
+      : [];
 
   return (
     <ChartCard

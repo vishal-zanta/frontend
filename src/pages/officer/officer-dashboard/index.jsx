@@ -19,18 +19,10 @@ import { useAuth } from "@/context/AuthContext";
 import { getEntityLabel } from "@/utils/helpers";
 import TimeRangeFilter from "@/components/TimeRangeFilter";
 
-const PERIOD_TO_FILTER = {
-  weekly: "week",
-  monthly: "month",
-  yearly: "year",
-};
-
 export default function OfficerDashboard() {
   const { t } = useLanguage();
   const { profile } = useAuth();
   const [period, setPeriod] = useState("weekly");
-
-  const filter = PERIOD_TO_FILTER[period] || "week";
 
   const assignedServices =
     profile?.officerTagging?.services || profile?.services || [];
@@ -39,7 +31,7 @@ export default function OfficerDashboard() {
     data: analyticsData,
     isLoading: statsLoading,
     error: statsError,
-  } = useGetDashboardData({ filter });
+  } = useGetDashboardData({ filter: period });
 
   const {
     page: visitPage,
@@ -59,6 +51,7 @@ export default function OfficerDashboard() {
   const fieldVisits = visitsApiData?.data?.data?.docs || [];
   const totalVisitPages =
     visitsApiData?.data?.data?.pagination?.totalPages ?? 1;
+
 
   return (
     // <PortalLayout role="officer">

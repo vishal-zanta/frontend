@@ -19,17 +19,17 @@ const ChatHistory = () => {
   );
 
   const startDate = dateRange?.from
-    ? moment(dateRange.from).startOf("day").toISOString()
+    ? moment(dateRange.from).format("YYYY-MM-DD")
     : undefined;
   const endDate = dateRange?.to
-    ? moment(dateRange.to).endOf("day").toISOString()
+    ? moment(dateRange.to).format("YYYY-MM-DD")
     : dateRange?.from
-      ? moment(dateRange.from).endOf("day").toISOString()
+      ? moment(dateRange.from).format("YYYY-MM-DD")
       : undefined;
 
   const { data, isLoading, error } = useGetChats(
     [page, limit, startDate, endDate],
-    { page, limit, fromDate: startDate, toData: endDate },
+    { page, limit, fromDate: startDate, toDate: endDate },
   );
   const docs = data?.data?.data?.docs || [];
   const pagination = data?.data?.data?.pagination;

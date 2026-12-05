@@ -17,10 +17,11 @@ import useGetRoles from "@/hooks/query/useGetRoles";
 import { useGetUsers } from "@/pages/admin/user-management/hooks";
 import BlockWiseSection from "./components/BlockWiseSection.jsx";
 import FieldVisitChartSection from "./components/FieldVisitChartSection.jsx";
+import moment from "moment";
 
 export default function AdminDashboard() {
   const { t } = useLanguage();
-  const [period, setPeriod] = useState("daily");
+  const [period, setPeriod] = useState("weekly");
   const [dateRange, setDateRange] = useState({});
   const [filters, setFilters] = useState({});
 
@@ -69,16 +70,16 @@ export default function AdminDashboard() {
   // ];
 
   const params = {
-    period: period !== "custom" ? period : undefined,
-    ...(dateRange?.from && { fromDate: dateRange.from }),
-    ...(dateRange?.to && { toDate: dateRange.to }),
+    filter: period !== "custom" ? period : undefined,
+    ...(dateRange?.from && { fromDate: moment(dateRange.from).format("YYYY-MM-DD")}),
+    ...(dateRange?.to && { toDate: moment(dateRange.to).format("YYYY-MM-DD") }),
     ...filters,
   };
 
   const { data, error, isLoading } = useGetDashboardData(params);
   const dashboardData = data?.data?.data;
 
-  console.log({ period, dateRange });
+  console.log({ period, dateRange, dashboardData });
 
   // console.log({ dashboardData });
 
@@ -96,6 +97,13 @@ export default function AdminDashboard() {
           // setFilters={setFilters}
           // filterOptions={filterOptions}
           boxClassName={"flex-wrap sm:flex-nowrap"}
+          optionsView={{
+            daily: false,
+            monthly: true,
+            weekly: true,
+            yearly: true,
+          }}
+          
         />
       </div>
       {/* Header */}
@@ -109,18 +117,19 @@ export default function AdminDashboard() {
           <div className="flex items-center gap-2 xs:gap-3 sm:gap-4 w-full sm:w-auto">
             <div className="flex-1 sm:flex-none text-center bg-white/10 rounded-lg px-2.5 py-1.5 xs:px-3 xs:py-2 sm:px-4 sm:py-2">
               <div className="text-lg xs:text-xl sm:text-2xl md:text-3xl font-bold">
-                {DASHBOARD_KPIS.todayNew}
+                {dashboardData?.metrics?.currentPeriod?.totalComplaints}
               </div>
               <div className="text-[10px] xs:text-[11px] sm:text-xs text-white/70 whitespace-nowrap">
-                {t("Raised Today", "आज दर्ज")}
+                {t("Total Raised", "कुल दर्ज")}
               </div>
             </div>
             <div className="flex-1 sm:flex-none text-center bg-white/10 rounded-lg px-2.5 py-1.5 xs:px-3 xs:py-2 sm:px-4 sm:py-2">
               <div className="text-lg xs:text-xl sm:text-2xl md:text-3xl font-bold">
-                {DASHBOARD_KPIS.todayResolved}
+                               {dashboardData?.metrics?.currentPeriod?.resolved}
+
               </div>
               <div className="text-[10px] xs:text-[11px] sm:text-xs text-white/70 whitespace-nowrap">
-                {t("Resolved Today", "आज निराकृत")}
+                {t("Total Resolved", "कुल निराकृत")}
               </div>
             </div>
           </div>
@@ -146,11 +155,14 @@ export default function AdminDashboard() {
         {/* Channel Modes & Seasonal Complaints */}
         <ModesAndSocialSection
           modeData={dashboardData?.charts?.bySource}
-          seasonalData={dashboardData?.charts?.bySeasonalType}
+          seasonalData={dashboardData?.charts?.seasonalComplaints?.bySeasonalType}
         />
 
         {/* Grievance Nature & Location Distribution Section */}
-        <NatureAndLocationSection />
+        <NatureAndLocationSection
+          natureData={dashboardData?.charts?.byGrievanceType}
+          locationData={dashboardData?.charts?.geographicDistribution}
+        />
       </LoaderErrWrapper>
 
       {/* Recent Complaints Table */}

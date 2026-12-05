@@ -335,7 +335,7 @@ export function getDateInfo({ period, dateRange } = {}) {
       break;
     }
 
-    case "daily":
+    case "today":
       start = moment().startOf("day");
       end = moment().endOf("day");
       break;
@@ -350,6 +350,13 @@ export function getDateInfo({ period, dateRange } = {}) {
       start = moment().startOf("month");
       end = moment().endOf("month");
       break;
+
+    case "yearly":
+      start=  moment().startOf("year");
+      end= moment().endOf("year");
+      break;
+
+
 
     default:
       throw new Error(`Unknown period: ${period}`);

@@ -700,12 +700,17 @@ export default function ComplaintMap({
         open={openDialog}
         setOpen={setOpenDialog}
         place={selectedPlace}
+        districtId={
+          selectedPlace
+            ? districtDetailsMap[selectedPlace.toLowerCase()]?._id
+            : undefined
+        }
       />
     </>
   );
 }
 
-const ComplaintByPlaceDialog = ({ open, setOpen, place }) => {
+const ComplaintByPlaceDialog = ({ open, setOpen, place, districtId }) => {
   const { t } = useLanguage();
 
   return (
@@ -718,7 +723,9 @@ const ComplaintByPlaceDialog = ({ open, setOpen, place }) => {
           </DialogTitle>
         </DialogHeader>
         <div className="mt-4 px-4 sm:px-6 pb-6">
-          <RecentComplaintsSection />
+          <RecentComplaintsSection
+            params={districtId ? { district: districtId } : {}}
+          />
         </div>
       </DialogContent>
     </Dialog>

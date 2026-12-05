@@ -7,7 +7,7 @@ export default function GrievanceFlowChart({ data, xKey, label }) {
   const { t } = useLanguage();
   return (
     <ChartCard
-      title={`${t("Grievance Flow", "शिकायत प्रवाह")} (${label})`}
+      title={`${t("Grievance Flow", "शिकायत प्रवाह")}`}
       subtitle={t("Raised vs resolved vs pending", "दर्ज बनाम निराकृत बनाम लंबित")}
     >
       <AreaChartCard

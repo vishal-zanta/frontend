@@ -6,7 +6,8 @@ import ExportButton from "@/components/ExportButton";
 import { useLanguage } from "@/context/LanguageContext";
 import usePagination from "@/hooks/usePagination";
 import Pagination from "@/components/Pagination";
-import { getDepartmentSlaServices, computeSlaStats } from "./dummyData";
+import LoaderErrWrapper from "@/components/LoaderErrWrapper";
+import { getTrendProps } from "@/utils/helpers";
 
 const slaExportColumns = [
   { key: "service", label: "Service" },
@@ -18,28 +19,75 @@ const slaExportColumns = [
 
 export default function SlaPerformanceTab({
   filters = {},
-  pd,
-  departmentData = [],
-  dateRange = null,
+  slaData,
+  isLoading,
+  error,
+  period = "monthly",
 }) {
   const { t } = useLanguage();
   const limitOptions = [10, 25, 50, 100];
   const { page, limit, setPage, setLimit } = usePagination(1, limitOptions);
 
-  // Department-specific services based on filter & period scaling
-  const servicesData = useMemo(() => {
-    return getDepartmentSlaServices(
-      filters?.department,
-      pd,
-      departmentData,
-      dateRange,
-    );
-  }, [filters?.department, pd, departmentData, dateRange]);
+  const apiData = slaData?.data?.data || {};
+  const current = apiData.metrics?.currentPeriod || {};
+  const previous = apiData.metrics?.previousPeriod || {};
 
-  // Aggregate stats dynamically computed from the current data
+  const servicesData = useMemo(() => {
+    const list = apiData.charts?.byService || [];
+    return list.map((item) => ({
+      id: item._id || item.serviceId,
+      service: item.serviceName || item.name || "-",
+      serviceHindi:
+        item.nameHindi || item.titleHindi || item.serviceName || item.name,
+      shortName: item.serviceName || item.name || "-",
+      shortNameHindi:
+        item.nameHindi || item.titleHindi || item.serviceName || item.name,
+      departmentName: item.departmentName || "-",
+      departmentHindi: item.departmentNameHindi || item.departmentName || "-",
+      withinSLA: item.withinSla ?? 0,
+      beyondSLA: item.beyondSla ?? 0,
+      total: item.total ?? 0,
+      compliance: item.complianceRate ?? 0,
+    }));
+  }, [apiData.charts?.byService]);
+
   const stats = useMemo(() => {
-    return computeSlaStats(servicesData);
-  }, [servicesData]);
+    const withinSLA = current.withinSla ?? 0;
+    const beyondSLA = current.beyondSla ?? 0;
+    const complianceRate = current.complianceRate ?? 0;
+    const worstService =
+      servicesData.length > 0
+        ? [...servicesData].sort((a, b) => a.compliance - b.compliance)[0]
+        : null;
+    return {
+      withinSLA,
+      beyondSLA,
+      complianceRate,
+      worstService,
+    };
+  }, [current, servicesData]);
+
+  const withinSlaTrend = getTrendProps(
+    stats.withinSLA,
+    previous.withinSla,
+    false,
+    t,
+    period,
+  );
+  const beyondSlaTrend = getTrendProps(
+    stats.beyondSLA,
+    previous.beyondSla,
+    true,
+    t,
+    period,
+  );
+  const complianceTrend = getTrendProps(
+    stats.complianceRate,
+    previous.complianceRate,
+    false,
+    t,
+    period,
+  );
 
   // Reset pagination to first page whenever department filter or limit changes
   useEffect(() => {
@@ -91,44 +139,38 @@ export default function SlaPerformanceTab({
   }, [stats.worstService, t]);
 
   return (
-    <div className="space-y-6">
-      {/* Dynamic Stats Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard
-          icon={Clock}
-          label={t("Within SLA", "एसएलए के भीतर")}
-          value={stats.withinSLA.toLocaleString("en-IN")}
-          color="green"
-          trend="up"
-          trendValue={pd?.sub ? `+2.4% (${pd.sub})` : "+2.4%"}
-        />
-        <StatCard
-          icon={Activity}
-          label={t("Beyond SLA", "एसएलए से बाहर")}
-          value={stats.beyondSLA.toLocaleString("en-IN")}
-          color="red"
-          trend="down"
-          trendValue={pd?.sub ? `-1.1% (${pd.sub})` : "-1.1%"}
-        />
-        <StatCard
-          icon={TrendingUp}
-          label={t("Compliance Rate", "अनुपालन दर")}
-          value={`${Number(stats.complianceRate).toFixed(1)}%`}
-          color={
-            Number(stats.complianceRate) >= 95
-              ? "green"
-              : Number(stats.complianceRate) >= 90
-                ? "blue"
-                : "amber"
-          }
-          sublabel={t("Target: 95%", "लक्ष्य: 95%")}
-          trend={Number(stats.complianceRate) >= 95 ? "up" : "down"}
-          trendValue={
-            Number(stats.complianceRate) >= 95
-              ? `+${(Number(stats.complianceRate) - 95).toFixed(1)}% (${pd?.sub || t("target", "लक्ष्य")})`
-              : `-${(95 - Number(stats.complianceRate)).toFixed(1)}% (${pd?.sub || t("target", "लक्ष्य")})`
-          }
-        />
+    <LoaderErrWrapper isLoading={isLoading} error={error}>
+      <div className="space-y-6">
+        {/* Dynamic Stats Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <StatCard
+            icon={Clock}
+            label={t("Within SLA", "एसएलए के भीतर")}
+            value={stats.withinSLA.toLocaleString("en-IN")}
+            color="green"
+            {...withinSlaTrend}
+          />
+          <StatCard
+            icon={Activity}
+            label={t("Beyond SLA", "एसएलए से बाहर")}
+            value={stats.beyondSLA.toLocaleString("en-IN")}
+            color="red"
+            {...beyondSlaTrend}
+          />
+          <StatCard
+            icon={TrendingUp}
+            label={t("Compliance Rate", "अनुपालन दर")}
+            value={`${Number(stats.complianceRate).toFixed(1)}%`}
+            color={
+              Number(stats.complianceRate) >= 95
+                ? "green"
+                : Number(stats.complianceRate) >= 90
+                  ? "blue"
+                  : "amber"
+            }
+            sublabel={t("Target: 95%", "लक्ष्य: 95%")}
+            {...complianceTrend}
+          />
         <StatCard
           icon={BarChart3}
           label={t("Worst Service", "न्यूनतम सेवा")}
@@ -289,5 +331,6 @@ export default function SlaPerformanceTab({
         />
       </div>
     </div>
+    </LoaderErrWrapper>
   );
 }

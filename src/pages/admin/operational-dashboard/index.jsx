@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import moment from "moment";
 import { useSearchParams } from "react-router-dom";
 import { Phone, Users, Clock, Activity, BarChart3, Server } from "lucide-react";
 import {
@@ -19,6 +20,12 @@ import GrievanceTab from "./grievance";
 import CitizenInteractionTab from "./citizen-interaction";
 import SystemTab from "./system";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  useGetCallVolumeTraffic,
+  useGetGrievanceManagement,
+  useGetCitizenInteraction,
+  useGetSlaPerformance,
+} from "./hooks";
 import TimeRangeFilter from "@/components/TimeRangeFilter";
 
 import { SectionTitle } from "@/components/ChartCard";
@@ -74,7 +81,7 @@ export default function OperationalDashboard() {
   const { t } = useLanguage();
   const { hasPermission, rolesMap } = useAuth();
   const [searchParams] = useSearchParams();
-  const [period, setPeriod] = useState("daily");
+  const [period, setPeriod] = useState("today");
   const [dateRange, setDateRange] = useState({});
   const [filters, setFilters] = useState({
     user: "",
@@ -118,6 +125,50 @@ export default function OperationalDashboard() {
     "call-volume";
 
   const activeTab = filteredTabs.find((t) => t.id === tab);
+
+  const filterParams = {
+    filter: period !== "custom" ? period : undefined,
+    ...(dateRange?.from && {
+      fromDate: moment(dateRange.from).format("YYYY-MM-DD"),
+    }),
+    ...(dateRange?.to && {
+      toDate: moment(dateRange.to).format("YYYY-MM-DD"),
+    }),
+  };
+
+  const {
+    data: callVolumeData,
+    isLoading: callVolumeLoading,
+    error: callVolumeError,
+  } = useGetCallVolumeTraffic(filterParams, { enabled: tab === "call-volume" });
+
+  const {
+    data: grievanceData,
+    isLoading: grievanceLoading,
+    error: grievanceError,
+  } = useGetGrievanceManagement(filterParams, { enabled: tab === "grievance" });
+
+  const {
+    data: citizenInteractionData,
+    isLoading: citizenInteractionLoading,
+    error: citizenInteractionError,
+  } = useGetCitizenInteraction(filterParams, {
+    enabled: tab === "citizen-interaction",
+  });
+
+  const {
+    data: slaData,
+    isLoading: slaLoading,
+    error: slaError,
+  } = useGetSlaPerformance(
+    {
+      ...filterParams,
+      ...(filters.department && { department: filters.department }),
+    },
+    {
+      enabled: tab === "sla-performance",
+    },
+  );
 
   const periodData = {
     daily: {
@@ -243,7 +294,14 @@ export default function OperationalDashboard() {
         />
       </SectionTitle>
 
-      {tab === "call-volume" && <CallVolumeTab pd={pd} />}
+      {tab === "call-volume" && (
+        <CallVolumeTab
+          callVolumeData={callVolumeData}
+          isLoading={callVolumeLoading}
+          error={callVolumeError}
+          period={period}
+        />
+      )}
       {tab === "cce-performance" && <CcePerformanceTab pd={pd} />}
       {tab === "sla-performance" && (
         <SlaPerformanceTab
@@ -251,10 +309,28 @@ export default function OperationalDashboard() {
           pd={pd}
           departmentData={departmentData}
           dateRange={dateRange}
+          slaData={slaData}
+          isLoading={slaLoading}
+          error={slaError}
+          period={period}
         />
       )}
-      {tab === "grievance" && <GrievanceTab pd={pd} />}
-      {tab === "citizen-interaction" && <CitizenInteractionTab />}
+      {tab === "grievance" && (
+        <GrievanceTab
+          grievanceData={grievanceData}
+          isLoading={grievanceLoading}
+          error={grievanceError}
+          period={period}
+        />
+      )}
+      {tab === "citizen-interaction" && (
+        <CitizenInteractionTab
+          citizenInteractionData={citizenInteractionData}
+          isLoading={citizenInteractionLoading}
+          error={citizenInteractionError}
+          period={period}
+        />
+      )}
       {tab === "system" && <SystemTab />}
     </div>
   );

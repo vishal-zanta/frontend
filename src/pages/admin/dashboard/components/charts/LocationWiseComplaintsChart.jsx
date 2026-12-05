@@ -22,25 +22,26 @@ export default function LocationWiseComplaintsChart({ data }) {
     return loc;
   };
 
-  const dummyBarData = [
-    {
-      location: t("Within Bihar (Intra-State)", "बिहार राज्य के भीतर"),
-      complaints: 4820,
-    },
-    {
-      location: t("Outside Bihar (Inter-State)", "बिहार के बाहर (अंतर्राज्यीय)"),
-      complaints: 540,
-    },
-  ];
-
   const chartData = useMemo(() => {
-    if (data && data.length > 0) {
+    if (Array.isArray(data) && data.length > 0) {
       return data.map((item) => ({
         ...item,
         location: formatLocationLabel(item.location || item.name || item.title),
       }));
     }
-    return dummyBarData;
+    if (data && !Array.isArray(data) && typeof data === "object") {
+      return [
+        {
+          location: t("Within Bihar (Intra-State)", "बिहार राज्य के भीतर"),
+          complaints: data.withinBihar ?? 0,
+        },
+        {
+          location: t("Outside Bihar (Inter-State)", "बिहार के बाहर (अंतर्राज्यीय)"),
+          complaints: data.outsideBihar ?? 0,
+        },
+      ];
+    }
+    return [];
   }, [data, t]);
 
   return (
