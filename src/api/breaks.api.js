@@ -4,6 +4,18 @@ export const getBreakStatus = async () => {
   return instance.get("/breaks/status");
 };
 
+export const getBreakReasons = async () => {
+  return instance.get("/breaks/reasons");
+};
+
+export const postStartBreak = async (body) => {
+  return instance.post("/breaks/start", body);
+};
+
+export const postStopBreak = async () => {
+  return instance.post("/breaks/stop");
+};
+
 export const getMyBreaks = async (params = {}) => {
   return instance.get("/breaks/my-breaks", { params });
 };

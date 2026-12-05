@@ -15,11 +15,22 @@ import {
 } from "lucide-react";
 import { PORTAL_META } from "@/lib/biharData";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { getBreakStatus, postToggleBreak, postPulse } from "@/api/breaks.api";
-import { deleteTokenFromStorage, getErrorToast } from "@/utils/helpers";
+import {
+  getBreakStatus,
+  postStartBreak,
+  postStopBreak,
+  postPulse,
+} from "@/api/breaks.api";
+import {
+  deleteTokenFromStorage,
+  getErrorToast,
+  getSuccessToast,
+} from "@/utils/helpers";
 import BreakOverlay from "./break-timer/BreakOverlay";
+import BreakReasonDialog from "./break-timer/BreakReasonDialog";
 import { postLogout } from "@/api/auth.api";
 import { useAuth } from "@/context/AuthContext";
+import { useCall } from "@/context/CallContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import SearchComplaints from "@/components/SearchComplaints";
@@ -59,6 +70,7 @@ const STAFF_NOTIFICATIONS = [
 
   const { t } = useLanguage();
   const { theme, toggle: toggleTheme } = useTheme();
+  const { refetchStatus } = useCall();
   const navigate = useNavigate();
   const isSuperAdmin = profileMetaData?.isAdmin;
   const isCRM = profileMetaData?.isCRM;
@@ -67,6 +79,8 @@ const STAFF_NOTIFICATIONS = [
   const [showNotifs, setShowNotifs] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [showSwitcher, setShowSwitcher] = useState(false);
+  const [showBreakDialog, setShowBreakDialog] = useState(false);
+  const [selectedBreakReason, setSelectedBreakReason] = useState("");
   const notifRef = useRef(null);
   const profileRef = useRef(null);
   const switcherRef = useRef(null);
@@ -83,15 +97,40 @@ const STAFF_NOTIFICATIONS = [
   const breakStatus = breakStatusData?.data?.data || breakStatusData?.data;
   const activeBreak = breakStatusData?.data?.data?.activeBreak;
 
-  const toggleBreakMutation = useMutation({
-    mutationFn: postToggleBreak,
-    onSuccess: () => {
+  const startBreakMutation = useMutation({
+    mutationFn: (breakReason) => postStartBreak({ breakReason }),
+    onSuccess: (res, breakReason) => {
+      setShowBreakDialog(false);
+      setSelectedBreakReason("");
       refetchBreakStatus();
+      refetchStatus?.();
+      getSuccessToast(
+        res?.data?.message || `Break started (${breakReason})`,
+      );
+    },
+    onError: (err) => {
+      setSelectedBreakReason("");
+      getErrorToast(err);
+    },
+  });
+
+  const stopBreakMutation = useMutation({
+    mutationFn: postStopBreak,
+    onSuccess: (res) => {
+      refetchBreakStatus();
+      refetchStatus?.();
+      getSuccessToast(res?.data?.message || "Break stopped successfully");
     },
     onError: (err) => {
       getErrorToast(err);
     },
   });
+
+  const handleSelectBreakReason = (reason) => {
+    const breakReason = reason?.name || reason?.breakReason || String(reason);
+    setSelectedBreakReason(breakReason);
+    startBreakMutation.mutate(breakReason);
+  };
 
   const pulseMutation = useMutation({
     mutationFn: postPulse,
@@ -299,19 +338,36 @@ const STAFF_NOTIFICATIONS = [
 
         {isCCE && (
           <button
-            onClick={() => toggleBreakMutation.mutate()}
-            disabled={toggleBreakMutation.isPending}
+            onClick={() => setShowBreakDialog(true)}
+            disabled={startBreakMutation.isPending || stopBreakMutation.isPending}
             className="px-3 py-1.5 text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-50 text-nowrap"
           >
-            {toggleBreakMutation.isPending && (
+            {startBreakMutation.isPending && (
               <Loader2 className="w-3 h-3 animate-spin" />
             )}
             {t("Start Break", "ब्रेक शुरू करें")}
           </button>
         )}
         {isCRM && (
-          <TopCallStatusIcon/>
+          <TopCallStatusIcon
+            isCCE={Boolean(isCCE)}
+            isOnBreak={Boolean(breakStatus?.isBreak)}
+            isBreakStatusLoaded={breakStatus !== undefined}
+            onStatusUpdated={refetchBreakStatus}
+          />
         )}
+
+        <BreakReasonDialog
+          open={showBreakDialog}
+          onOpenChange={(nextOpen) => {
+            if (!startBreakMutation.isPending) {
+              setShowBreakDialog(nextOpen);
+            }
+          }}
+          onSelectReason={handleSelectBreakReason}
+          isStarting={startBreakMutation.isPending}
+          selectedReasonName={selectedBreakReason}
+        />
 
         {/* <Link
           to="/"
@@ -323,9 +379,11 @@ const STAFF_NOTIFICATIONS = [
         {breakStatus?.isBreak && (
           <BreakOverlay
             // breakStartedAt={breakStatus?.breakStartedAt}
-            onEndBreak={() => toggleBreakMutation.mutate()}
-            isEnding={toggleBreakMutation.isPending}
+            onEndBreak={() => stopBreakMutation.mutate()}
+            isEnding={stopBreakMutation.isPending}
             activeBreak={activeBreak}
+            breakReason={breakStatus?.breakReason || activeBreak?.breakReason}
+            reasonCode={breakStatus?.reasonCode || activeBreak?.reasonCode}
           />
         )}
 

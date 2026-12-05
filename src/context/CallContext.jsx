@@ -234,6 +234,18 @@ export function CallProvider({ children }) {
       consultCancelMutation.mutate()
     });
 
+    const unsubAgentReady = subscribe("agent:ready", () => {
+      refetchStatus();
+    });
+
+    const unsubCallReady = subscribe("call:ready", () => {
+      refetchStatus();
+    });
+
+    const unsubAgentBreak = subscribe("agent:break", () => {
+      refetchStatus();
+    });
+
     // 6. call:mute (commented out)
     // const unsubMute = subscribe("call:mute", (data) => {
     //   console.log("[CallContext] Webhook event call:mute received:", data);
@@ -254,10 +266,13 @@ export function CallProvider({ children }) {
       unsubHold?.();
       unsubUnhold?.();
       consultEnded?.();
+      unsubAgentReady?.();
+      unsubCallReady?.();
+      unsubAgentBreak?.();
       // unsubMute?.();
       // unsubUnmute?.();
     };
-  }, [profiledata?.isCRM, subscribe, playRingtone, stopRingtone, consultCancelMutation]);
+  }, [profiledata?.isCRM, subscribe, playRingtone, stopRingtone, consultCancelMutation, refetchStatus]);
 
   // Clean up audio on unmount
   useEffect(() => {

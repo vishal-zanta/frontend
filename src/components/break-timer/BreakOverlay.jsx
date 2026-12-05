@@ -2,10 +2,21 @@ import React, { useState, useEffect } from "react";
 import { Coffee, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function BreakOverlay({onEndBreak, isEnding, activeBreak }) {
+export default function BreakOverlay({
+  onEndBreak,
+  isEnding,
+  activeBreak,
+  breakReason,
+  reasonCode,
+}) {
   const [secondsElapsed, setSecondsElapsed] = useState(0);
-// console.log({activeBreak});
-  const startTime = activeBreak?.startTime 
+  const startTime = activeBreak?.startTime;
+  const resolvedReason =
+    breakReason ||
+    activeBreak?.breakReason ||
+    (reasonCode || activeBreak?.reasonCode
+      ? `Break (${reasonCode || activeBreak?.reasonCode})`
+      : "");
 
   useEffect(() => {
     const startTimestamp = startTime ? new Date(startTime).getTime() : Date.now();
@@ -55,8 +66,17 @@ export default function BreakOverlay({onEndBreak, isEnding, activeBreak }) {
 
         <div className="space-y-2">
           <h2 className="text-3xl font-extrabold tracking-tight">Active Break</h2>
+          {resolvedReason && (
+            <div className="flex justify-center pt-1">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-sm font-semibold">
+                <Coffee className="w-4 h-4" />
+                <span>Break Type: {resolvedReason}</span>
+              </span>
+            </div>
+          )}
           <p className="text-slate-400 text-sm">
-            Your status is set to "On Break". Return to available status when you're ready.
+            Your status is set to "On Break"
+            {resolvedReason ? ` (${resolvedReason})` : ""}. Return to available status when you're ready.
           </p>
         </div>
 
