@@ -32,6 +32,7 @@ import ComplaintActionSection from "./ComplaintActionSection";
 import ComplaintEmailDetails from "./ComplaintEmailDetails";
 import useGetFileSize from "@/hooks/query/useGetFileSize";
 import ComplaintInteractionBtn from "./ComplaintInteractionBtn";
+import TimelineDownloadButton from "@/components/TimelineDownloadButton";
 
 export default function ComplaintDetailView({
   selected,
@@ -43,6 +44,7 @@ export default function ComplaintDetailView({
   const selectedId = selected?._id || selected?.id;
   const [selectedFiles, setSelectedFiles] = useState([]); // array of { file, preview }
   const fileInputRef = useRef(null);
+  const timelineRef = useRef(null);
   const queryClient = useQueryClient();
 
   const officerQuery = useGetComplaintByIdForOfficer(selectedId, {
@@ -422,10 +424,20 @@ export default function ComplaintDetailView({
           </h3>
           
 
-         { <ComplaintInteractionBtn id={c?._id}/>}
+          <div className="flex items-center gap-2">
+            {(c.timeline || []).length > 0 && (
+              <TimelineDownloadButton
+                targetRef={timelineRef}
+                complaintId={c?.grievanceId || c?.internalId || c?._id || selectedId}
+              />
+            )}
+            <ComplaintInteractionBtn id={c?._id}/>
+          </div>
           
           </div>
-          <ComplaintTimeline events={c.timeline || []} />
+          <div ref={timelineRef}>
+            <ComplaintTimeline events={c.timeline || []} />
+          </div>
         </div>
       </LoaderErrWrapper>
     </div>

@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useRef } from "react";
 import { StatusBadge } from "@/components/Badges";
 import ComplaintTimeline from "@/components/ComplaintTimeline";
+import TimelineDownloadButton from "@/components/TimelineDownloadButton";
 import CallCitizenButton from "@/components/complaints/CallCitizenButton";
 import {
   MapPin,
@@ -60,13 +61,16 @@ const InfoRow = ({ icon: Icon, label, value }) => {
   );
 };
 
-const SectionCard = ({ title, icon: Icon, children }) => (
+const SectionCard = ({ title, icon: Icon, action, children }) => (
   <div className="bg-muted/30 rounded-lg border border-border/60 p-3 space-y-0.5">
-    <div className="flex items-center gap-1.5 mb-2 pb-2 border-b border-border/60">
-      <Icon className="w-3.5 h-3.5 text-primary" />
-      <h3 className="text-xs font-semibold text-primary uppercase tracking-wide">
-        {title}
-      </h3>
+    <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-border/60">
+      <div className="flex items-center gap-1.5">
+        <Icon className="w-3.5 h-3.5 text-primary" />
+        <h3 className="text-xs font-semibold text-primary uppercase tracking-wide">
+          {title}
+        </h3>
+      </div>
+      {action}
     </div>
     {children}
   </div>
@@ -74,6 +78,7 @@ const SectionCard = ({ title, icon: Icon, children }) => (
 
 const HealthDepartmentDetailView = ({ data }) => {
   const { t } = useLanguage();
+  const timelineRef = useRef(null);
   const departmentCode = data?.departmentCode || "HEALTH";
   const { fields } = usePostPreCall(departmentCode);
 
@@ -305,8 +310,18 @@ const HealthDepartmentDetailView = ({ data }) => {
                   "स्थिति और गतिविधि समयरेखा",
                 )}
                 icon={Clock}
+                action={
+                  <TimelineDownloadButton
+                    targetRef={timelineRef}
+                    complaintId={
+                      data?.internalId ||
+                      data?.externalComplaintId ||
+                      data?._id
+                    }
+                  />
+                }
               >
-                <div className="pt-2">
+                <div ref={timelineRef} className="pt-2">
                   <ComplaintTimeline events={data.timeline} />
                 </div>
               </SectionCard>
