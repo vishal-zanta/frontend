@@ -212,7 +212,7 @@ export default function ComplaintDetailHeader({
       {hasPermission(PERMISSIONS.ASSIGN_GRIEVANCE) ? (
         <div className="w-full sm:w-44 lg:w-56 text-left shrink-0">
           <label className="block text-[10px] font-bold text-muted-foreground uppercase mb-1">
-            {t("Assign Officer", "अधिकारी नियुक्त करें")}
+            {t("Assign Department", "विभाग आवंटित करें")}
           </label>
           {userLoading ? (
             <div className="flex py-1 ">
