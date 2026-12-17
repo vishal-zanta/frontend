@@ -17,6 +17,7 @@ import {
   PhoneOutgoing,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { STATUS_ACTIONS } from "@/utils/constants";
 import ComplaintRemarkDialog from "@/components/complaints/ComplaintRemarkDialog";
 
 const iconMap = {
@@ -81,7 +82,25 @@ export default function ComplaintTimeline({ events, t }) {
 
   const [editingEvent, setEditingEvent] = useState(null);
 
-  const getLocalizedType = (type) => {
+  const getLocalizedType = (type, metadata) => {
+    if (
+      ["STATUS_CHANGE", "STATUS_CHANGED", "STATUS_UPDATED"].includes(type) &&
+      metadata?.status
+    ) {
+      const statusKey = String(metadata.status).toUpperCase();
+      const statusItem = STATUS_ACTIONS.find(
+        (item) => item.value === statusKey,
+      );
+      if (statusItem) {
+        const en = `Complaint ${statusItem.badgeLabel || statusItem.label}`;
+        const hi = `शिकायत ${statusItem.badgeLabelHindi || statusItem.labelHindi || statusItem.badgeLabel || statusItem.label}`;
+        return translate ? translate(en, hi) : en;
+      }
+      if (statusKey === "ESCALATED") {
+        return translate ? translate("Complaint Escalated", "शिकायत अग्रसारित") : "Complaint Escalated";
+      }
+    }
+
     const item = eventTranslations[type];
     if (!item) {
       const fallbackEn = (type || "")
@@ -138,7 +157,7 @@ export default function ComplaintTimeline({ events, t }) {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="text-xs xs:text-sm font-semibold text-foreground leading-snug">
-                        {getLocalizedType(event.type)}
+                        {getLocalizedType(event.type, event.metadata)}
                       </span>
                       {isRemarkAdded && (
                         <button
