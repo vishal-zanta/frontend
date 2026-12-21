@@ -209,11 +209,11 @@ export const agentConfigSchema = z
       .trim()
       .min(1, "Agent ID is required")
       .regex(/^\d+$/, "Agent ID must contain numbers only"),
-    extension: z
-      .string({ required_error: "Extension is required" })
-      .trim()
-      .min(1, "Extension is required")
-      .regex(/^\d+$/, "Extension must contain numbers only"),
+    // extension: z
+    //   .string({ required_error: "Extension is required" })
+    //   .trim()
+    //   .min(1, "Extension is required")
+    //   .regex(/^\d+$/, "Extension must contain numbers only"),
     password: z
       .string({ required_error: "Password is required" })
       .min(4, "Password must be at least 4 characters"),

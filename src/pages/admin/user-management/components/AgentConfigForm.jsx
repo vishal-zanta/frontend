@@ -22,13 +22,13 @@ export default function AgentConfigForm({ onCancel, isLoading = false }) {
         isNumsOnly={true}
         required={true}
       />
-      <RhfInput
+      {/* <RhfInput
         name="extension"
         label={t("Extension", "एक्सटेंशन")}
         placeholder={t("Enter Extension (e.g. 1001)", "एक्सटेंशन दर्ज करें (जैसे 1001)")}
         isNumsOnly={true}
         required={true}
-      />
+      /> */}
       <RhfInput
         name="password"
         label={t("Password", "पासवर्ड")}

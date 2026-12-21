@@ -15,3 +15,7 @@ export const postAdminLogout = async (userId) => {
 export const postLogout = async () => {
   return instance.post("/auth/logout");
 };
+
+export const checkExtension = async (extension) => {
+  return instance.get(`/auth/check-extension/${extension}`);
+};

@@ -11,9 +11,10 @@ import {
   Eye,
   EyeOff,
   User,
+  Phone,
 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
-import { postLogin, getProfile } from "@/api/auth.api";
+import { postLogin, getProfile, checkExtension } from "@/api/auth.api";
 import { sidebarSections } from "@/components/Sidebar";
 import { checkPermissionManual, getTokenFromStorage, setTokenToStorage } from "@/utils/helpers";
 import { useLanguage } from "@/context/LanguageContext";
@@ -36,6 +37,12 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [loginId, setLoginId] = useState("");
   const [password, setPassword] = useState("");
+  const [extension, setExtension] = useState("");
+  const [extensionStatus, setExtensionStatus] = useState({
+    checking: false,
+    inUse: null,
+    reason: "",
+  });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -57,11 +64,21 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (
+      loginMode === "loginId" &&
+      (extension.length !== 5 ||
+        extensionStatus.checking ||
+        extensionStatus.inUse !== false)
+    ) {
+      return;
+    }
     setError("");
     setLoading(true);
     try {
       const payload =
-        loginMode === "email" ? { email, password } : { loginId, password };
+        loginMode === "email"
+          ? { email, password }
+          : { loginId, password, extension };
       const res = await postLogin(payload);
 
       const token = res?.data?.data?.token;
@@ -107,6 +124,45 @@ export default function Login() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (loginMode !== "loginId" || extension.length !== 5) {
+      setExtensionStatus({ checking: false, inUse: null, reason: "" });
+      return;
+    }
+
+    let cancelled = false;
+    setExtensionStatus({ checking: true, inUse: null, reason: "" });
+
+    const timer = setTimeout(async () => {
+      try {
+        const res = await checkExtension(extension);
+        if (cancelled) return;
+        console.log("Extension check:", res?.data);
+        const extData = res?.data?.data;
+        setExtensionStatus({
+          checking: false,
+          inUse: extData?.inUse ?? true,
+          reason: extData?.reason || res?.data?.message || "",
+        });
+      } catch (err) {
+        if (cancelled) return;
+        setExtensionStatus({
+          checking: false,
+          inUse: true,
+          reason:
+            err?.response?.data?.message ||
+            err?.message ||
+            t("Failed to check extension", "एक्सटेंशन की जांच विफल रही"),
+        });
+      }
+    }, 400);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [extension, loginMode, t]);
 
   useEffect(() => {
     let timer = null;
@@ -297,10 +353,64 @@ export default function Login() {
             </button>
           </div>
         </div>
+        {loginMode === "loginId" && (
+          <div className="space-y-2">
+            <Label htmlFor="extension">{t("Extension", "एक्सटेंशन")}</Label>
+            <div className="relative">
+              <Phone
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <Input
+                id="extension"
+                name="extension"
+                type="text"
+                inputMode="numeric"
+                maxLength={5}
+                placeholder={t(
+                  "Enter 5-digit extension",
+                  "5 अंकों का एक्सटेंशन दर्ज करें",
+                )}
+                value={extension}
+                onChange={(e) => {
+                  const numericVal = (e.target.value || "")
+                    .replace(/\D/g, "")
+                    .slice(0, 5);
+                  setExtension(numericVal);
+                }}
+                className="pl-10 h-12"
+                required
+              />
+            </div>
+            {extensionStatus.checking && (
+              <p className="text-xs text-muted-foreground flex items-center gap-1.5">
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                {t("Checking extension availability...", "एक्सटेंशन की जांच हो रही है...")}
+              </p>
+            )}
+            {!extensionStatus.checking && extensionStatus.reason && (
+              <p
+                className={`text-xs font-medium ${
+                  extensionStatus.inUse === false
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : "text-destructive"
+                }`}
+              >
+                {extensionStatus.reason}
+              </p>
+            )}
+          </div>
+        )}
         <Button
           type="submit"
           className="w-full h-12 font-medium cursor-pointer"
-          disabled={loading}
+          disabled={
+            loading ||
+            (loginMode === "loginId" &&
+              (extension.length !== 5 ||
+                extensionStatus.checking ||
+                extensionStatus.inUse !== false))
+          }
         >
           {loading ? (
             <>

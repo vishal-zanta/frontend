@@ -451,7 +451,7 @@ export default function UserManagement() {
           <RhfWrapper
             initialValues={{
               agentId: agentConfigUser?.apiData?.cceConfig?.agentId || "",
-              extension: agentConfigUser?.apiData?.cceConfig?.extension || "",
+              // extension: agentConfigUser?.apiData?.cceConfig?.extension || "",
 
               password: agentConfigUser?.apiData?.cceConfig?.password || "",
               confirmPassword: "",
@@ -459,7 +459,7 @@ export default function UserManagement() {
             isValidation={true}
             validationSchema={agentConfigSchema}
             onSubmit={(formData) => {
-              const { confirmPassword, ...submitData } = formData;
+              const { confirmPassword, extension: _extension, ...submitData } = formData;
               const id =
                 agentConfigUser?.id ||
                 agentConfigUser?._id ||
