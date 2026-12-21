@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/select";
 import ExportButton from "@/components/ExportButton";
 import { useLanguage } from "@/context/LanguageContext";
+import { maskPhoneNumber } from "@/utils/helpers";
 import MyTable from "@/components/MyTable";
 import useIsMobile from "@/hooks/useIsMobile";
 import { SectionTitle } from "@/components/ChartCard";
@@ -102,7 +103,7 @@ export default function AdminCallHistory() {
       className: "text-muted-foreground",
     },
     mobile: {
-      value: c.citizenMobile || "N/A",
+      value: maskPhoneNumber(c.citizenMobile || "N/A"),
       className: "font-mono text-xs",
     },
     agent: {
@@ -309,7 +310,7 @@ function CallCards({ calls = [], t }) {
                   {t("Citizen Mobile", "नागरिक मोबाइल")}
                 </span>
                 <span className="font-mono text-xs text-foreground block truncate">
-                  {c.citizenMobile || "N/A"}
+                  {maskPhoneNumber(c.citizenMobile || "N/A")}
                 </span>
               </div>
               <div>

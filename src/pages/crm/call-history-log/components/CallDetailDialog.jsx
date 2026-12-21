@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
 import { IMG_BASE_URL } from "@/utils/constants";
+import { maskPhoneNumber } from "@/utils/helpers";
 import moment from "moment";
 import {
   Phone,
@@ -216,7 +217,7 @@ export default function CallDetailDialog({
               {t("Citizen Mobile", "नागरिक मोबाइल")}
             </span>
             <span className="font-mono text-sm font-semibold text-foreground block">
-              {call.citizenMobile || "-"}
+              {maskPhoneNumber(call.citizenMobile || "-")}
             </span>
           </div>
 

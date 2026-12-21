@@ -9,6 +9,7 @@ import {
   UserX,
 } from "lucide-react";
 import moment from "moment";
+import { maskPhoneNumber } from "@/utils/helpers";
 
 const EducationDepartmentListCard = ({ data, onClick, isSelected }) => {
   const payload = data?.departmentPayload;
@@ -69,7 +70,7 @@ const EducationDepartmentListCard = ({ data, onClick, isSelected }) => {
         {mobile && (
           <div className="flex items-center gap-1 font-mono text-[11px]">
             <Phone className="w-3 h-3 shrink-0 text-muted-foreground/80" />
-            <span>{mobile}</span>
+            <span>{maskPhoneNumber(mobile)}</span>
           </div>
         )}
       </div>

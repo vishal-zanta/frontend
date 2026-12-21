@@ -20,6 +20,7 @@ import {
 } from "@/lib/biharData";
 import { StatusBadge, PriorityBadge } from "@/components/Badges";
 import { getFieldVisitStatusClass, IMG_BASE_URL } from "@/utils/constants";
+import { maskPhoneNumber } from "@/utils/helpers";
 import {
   Phone,
   MapPin,
@@ -849,7 +850,9 @@ export function FieldVisitDetailDialog({
                 <span className="text-muted-foreground">
                   {t("Mobile:", "मोबाइल:")}
                 </span>
-                <span className="font-medium">{visit.citizenMobile}</span>
+                <span className="font-medium">
+                  {maskPhoneNumber(visit.citizenMobile)}
+                </span>
               </div>
             )}
           </div>

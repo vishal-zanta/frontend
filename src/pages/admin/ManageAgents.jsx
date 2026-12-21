@@ -141,7 +141,7 @@ export default function ManageAgents() {
           <Plus className="w-4 h-4 mr-1" /> {t("Add Agent", "एजेंट जोड़ें")}
         </Button>
         <ExportButton
-          data={agents}
+          data={filtered}
           columns={exportColumns}
           filename="cce_agents_list"
         />

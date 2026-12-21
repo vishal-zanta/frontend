@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import moment from "moment";
 import { useLanguage } from "@/context/LanguageContext";
+import { maskPhoneNumber } from "@/utils/helpers";
 import { usePostPreCall } from "@/pages/crm/raise-ccm-complaint/department-forms/health-department/hooks";
 
 const getLabel = (options = [], val, t) => {
@@ -167,7 +168,7 @@ const HealthDepartmentDetailView = ({ data }) => {
               <div className="flex items-center gap-2 font-mono">
                 <span className="flex items-center gap-1">
                   <Phone className="w-3 h-3" />
-                  {data?.mobile || citizen?.mobileNumber}
+                  {maskPhoneNumber(data?.mobile || citizen?.mobileNumber)}
                 </span>
                 <CallCitizenButton
                   mobileNumber={data?.mobile || citizen?.mobileNumber}
@@ -244,7 +245,7 @@ const HealthDepartmentDetailView = ({ data }) => {
               <InfoRow
                 icon={Phone}
                 label={t("Mobile", "मोबाइल")}
-                value={citizen?.mobileNumber}
+                value={maskPhoneNumber(citizen?.mobileNumber)}
               />
               <InfoRow
                 icon={Mail}

@@ -153,7 +153,7 @@ export default function ManageOfficers() {
           <Plus className="w-4 h-4 mr-1" /> {t("Add Officer", "अधिकारी जोड़ें")}
         </Button>
         <ExportButton
-          data={officers}
+          data={filtered}
           columns={exportColumns}
           filename="officers_list"
         />

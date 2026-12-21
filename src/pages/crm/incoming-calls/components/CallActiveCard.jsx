@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCall } from "@/context/CallContext";
 import { formatDuration } from "../constants";
-import { formatPhoneNumber } from "../helpers";
+import { maskPhoneNumber, maskIfPhoneNumber } from "@/utils/helpers";
 import CallTimer from "./CallTimer";
 import ExtraCallIcons from "./ExtraCallIcons";
 import TransferTargetsDialog from "./TransferTargetsDialog";
@@ -83,9 +83,11 @@ export default function CallActiveCard({
           <User className="w-8 h-8" />
         </div>
         <div>
-          <div className="text-lg font-bold">{caller.name}</div>
+          <div className="text-lg font-bold">
+            {maskIfPhoneNumber(caller.name)}
+          </div>
           <div className="text-sm text-white/80">
-            {formatPhoneNumber(caller.mobile)}
+            {maskPhoneNumber(caller.mobile)}
           </div>
         </div>
       </div>

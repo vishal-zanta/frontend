@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCall } from "@/context/CallContext";
 import { PERMISSIONS } from "@/utils/constants";
+import { maskPhoneNumber, maskIfPhoneNumber } from "@/utils/helpers";
 
 export default function CallPill({ sidebarOpen = false }) {
   const { caller, isRinging, hasActiveCall, stopRingtone } = useCall();
@@ -26,8 +27,10 @@ export default function CallPill({ sidebarOpen = false }) {
     return null;
   }
 
-  const callerName = caller?.name || t("Incoming Caller", "इनकमिंग कॉलर");
-  const callerNumber = caller?.mobile;
+  const callerName = maskIfPhoneNumber(
+    caller?.name || t("Incoming Caller", "इनकमिंग कॉलर"),
+  );
+  const callerNumber = maskPhoneNumber(caller?.mobile);
 
   const handleClick = () => {
     stopRingtone();

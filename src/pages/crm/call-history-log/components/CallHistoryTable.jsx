@@ -13,7 +13,7 @@ import { QUERY_KEYS } from "@/utils/constants";
 import { Button } from "@/components/ui/button";
 import moment from "moment";
 import clsx from "clsx";
-import { formatPhoneNumber } from "../../incoming-calls/helpers";
+import { maskPhoneNumber } from "@/utils/helpers";
 
 export default function CallHistoryTable({
   calls = [],
@@ -205,7 +205,7 @@ export default function CallHistoryTable({
               </button>
             )}
             <span className="font-mono text-xs font-medium">
-              {formatPhoneNumber(c.citizenMobile || "-")}
+              {maskPhoneNumber(c.citizenMobile || "-")}
             </span>
           </div>
         ),

@@ -1,5 +1,6 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { maskPhoneNumber } from "@/utils/helpers";
 import CallCitizenButton from "./CallCitizenButton";
 
 export default function ComplaintComplainantSection({
@@ -40,12 +41,9 @@ export default function ComplaintComplainantSection({
           </span>
           {mobileNumber && mobileNumber !== "N/A" && mobileNumber !== "-" ? (
             <div className="flex items-center gap-1.5 flex-wrap">
-              <a
-                href={`tel:${mobileNumber}`}
-                className="font-semibold text-blue-600 hover:underline cursor-pointer"
-              >
-                {mobileNumber}
-              </a>
+              <span className="font-semibold text-foreground font-mono">
+                {maskPhoneNumber(mobileNumber)}
+              </span>
             </div>
           ) : (
             <span className="font-semibold text-foreground">-</span>
@@ -59,12 +57,9 @@ export default function ComplaintComplainantSection({
           alternateMobile !== "N/A" &&
           alternateMobile !== "-" ? (
             <div className="flex items-center gap-1.5 flex-wrap">
-              <a
-                href={`tel:${alternateMobile}`}
-                className="font-semibold text-blue-600 hover:underline cursor-pointer"
-              >
-                {alternateMobile}
-              </a>
+              <span className="font-semibold text-foreground font-mono">
+                {maskPhoneNumber(alternateMobile)}
+              </span>
               <CallCitizenButton
                 mobileNumber={alternateMobile}
                 grievanceId={grievanceId}

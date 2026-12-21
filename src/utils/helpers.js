@@ -379,4 +379,35 @@ export const formatUnderscoreText = (text = "") => {
     return "";
   }
   return text.replace(/_/g, " ");
-}
+};
+
+/**
+ * Masks the first 6 digits of a 10-digit phone number with '*' and shows only the last 4 digits.
+ * Preserves placeholders such as "", "N/A", or "-".
+ */
+export const maskPhoneNumber = (phone) => {
+  if (phone === null || phone === undefined) return "";
+  const str = String(phone).trim();
+  if (!str || str === "N/A" || str === "-") return str;
+
+  const digits = str.replace(/\D/g, "");
+  if (digits.length >= 10) {
+    return `******${digits.slice(-4)}`;
+  }
+  if (digits.length > 4) {
+    return `${"*".repeat(digits.length - 4)}${digits.slice(-4)}`;
+  }
+  return str;
+};
+
+/**
+ * Masks a display string only if it represents a phone number (e.g. caller name fallback).
+ */
+export const maskIfPhoneNumber = (value) => {
+  if (value === null || value === undefined) return "";
+  const str = String(value).trim();
+  if (!str) return "";
+  if (/[A-Za-z\p{Script=Devanagari}]/u.test(str)) return value;
+  const digits = str.replace(/\D/g, "");
+  return digits.length >= 7 ? maskPhoneNumber(str) : value;
+};

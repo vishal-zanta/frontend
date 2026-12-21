@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
+import { maskPhoneNumber } from "@/utils/helpers";
 import moment from "moment";
 import clsx from "clsx";
 
@@ -144,7 +145,7 @@ export default function CrmCallCards({
                       </button>
                     )}
                     <span className="font-mono text-xs text-foreground block truncate">
-                      {c.citizenMobile || "-"}
+                      {maskPhoneNumber(c.citizenMobile || "-")}
                     </span>
                   </div>
                 </div>

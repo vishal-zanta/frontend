@@ -20,6 +20,7 @@ import {
   Clock,
 } from "lucide-react";
 import moment from "moment";
+import { maskPhoneNumber } from "@/utils/helpers";
 import {
   useGetFieldsOptions,
   useGetBlockOptions,
@@ -180,7 +181,7 @@ const EducationDepartmentDetailView = ({ data }) => {
               <div className="flex items-center gap-2 font-mono">
                 <span className="flex items-center gap-1">
                   <Phone className="w-3.5 h-3.5" />
-                  {data?.mobile || complainant?.mobile}
+                  {maskPhoneNumber(data?.mobile || complainant?.mobile)}
                 </span>
                 <CallCitizenButton
                   mobileNumber={data?.mobile || complainant?.mobile}
@@ -265,7 +266,7 @@ const EducationDepartmentDetailView = ({ data }) => {
             <InfoRow
               icon={Phone}
               label={t("Mobile Number", "मोबाइल नंबर")}
-              value={complainant?.mobile}
+              value={maskPhoneNumber(complainant?.mobile)}
             />
             <InfoRow
               icon={Shield}

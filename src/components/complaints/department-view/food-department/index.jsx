@@ -16,6 +16,7 @@ import {
   Layers,
 } from "lucide-react";
 import moment from "moment";
+import { maskPhoneNumber } from "@/utils/helpers";
 import {
   useGetFoodOptions,
   useGetFoodDistrictOptions,
@@ -166,7 +167,7 @@ const FoodDeptView = ({ data }) => {
               <div className="flex items-center gap-2 font-mono">
                 <span className="flex items-center gap-1">
                   <Phone className="w-3.5 h-3.5" />
-                  {data?.mobile || payload?.mobileNo}
+                  {maskPhoneNumber(data?.mobile || payload?.mobileNo)}
                 </span>
                 <CallCitizenButton
                   mobileNumber={data?.mobile || payload?.mobileNo}
@@ -236,7 +237,7 @@ const FoodDeptView = ({ data }) => {
             <InfoRow
               icon={Phone}
               label={t("Mobile Number", "मोबाइल नंबर")}
-              value={payload?.mobileNo || data?.mobile}
+              value={maskPhoneNumber(payload?.mobileNo || data?.mobile)}
             />
             <InfoRow
               icon={MapPin}

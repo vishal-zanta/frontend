@@ -15,7 +15,7 @@ import { useCall } from "@/context/CallContext";
 import CallTimer from "./CallTimer";
 import ExtraCallIcons from "./ExtraCallIcons";
 import TransferTargetsDialog from "./TransferTargetsDialog";
-import { formatPhoneNumber } from "../helpers";
+import { maskPhoneNumber, maskIfPhoneNumber } from "@/utils/helpers";
 import { createPortal } from "react-dom";
 
 export default function CallSidebarCard({ className = "", isConsult = false }) {
@@ -135,10 +135,10 @@ export default function CallSidebarCard({ className = "", isConsult = false }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-xs font-bold truncate text-white">
-            {safeCaller.name}
+            {maskIfPhoneNumber(safeCaller.name)}
           </div>
           <div className="text-[10px] text-white/70 font-mono truncate">
-            {formatPhoneNumber(safeCaller.mobile)}
+            {maskPhoneNumber(safeCaller.mobile)}
           </div>
         </div>
       </div>

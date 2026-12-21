@@ -26,6 +26,7 @@ import {
   getSuccessToast,
   getErrorToast,
   getWarningToast,
+  maskPhoneNumber,
 } from "@/utils/helpers";
 import { IMG_BASE_URL, QUERY_KEYS } from "@/utils/constants";
 import ComplaintRemarkDialog from "./ComplaintRemarkDialog";
@@ -307,7 +308,9 @@ export default function ComplaintInteractionBtn({ id, className = "" }) {
                                     {t("Citizen Mobile:", "नागरिक मोबाइल:")}
                                   </span>
                                   <span className="font-mono font-semibold text-foreground">
-                                    {call.citizenMobile || "-"}
+                                    {call.citizenMobile
+                                      ? maskPhoneNumber(call.citizenMobile)
+                                      : "-"}
                                   </span>
                                 </div>
 

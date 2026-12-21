@@ -2,6 +2,7 @@ import React from "react";
 import { StatusBadge } from "@/components/Badges";
 import { MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { maskPhoneNumber } from "@/utils/helpers";
 import { usePostPreCall } from "@/pages/crm/raise-ccm-complaint/department-forms/health-department/hooks";
 
 const getLabel = (options = [], val, t) => {
@@ -59,7 +60,7 @@ const HealthDepartmentListCard = ({ data, onClick, isSelected }) => {
         {mobile && mobile !== "N/A" && (
           <div className="flex items-center gap-1 text-xs text-muted-foreground font-mono">
             <Phone className="w-3 h-3 text-muted-foreground" />
-            <span>{mobile}</span>
+            <span>{maskPhoneNumber(mobile)}</span>
           </div>
         )}
       </div>
