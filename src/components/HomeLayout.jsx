@@ -4,10 +4,12 @@ import { useLanguage } from "@/context/LanguageContext";
 import TopBar from "@/pages/sahyog/layouts/TopBar";
 import HeaderBranding from "@/pages/sahyog/layouts/HeaderBranding";
 
-const HomeLayout = ({ children, isHidePhoto = false }) => {
+const HomeLayout = ({ children, isHidePhoto = false, isLightOnly = false }) => {
   const { t } = useLanguage();
   return (
-    <div className="min-h-screen relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-sky-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 overflow-x-hidden transition-colors">
+    <div
+      className={`${isLightOnly ? "light-only bg-slate-50 " : ""}min-h-screen relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-sky-50 ${!isLightOnly ? "dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 " : ""}overflow-x-hidden transition-colors`}
+    >
       {/* Header */}
       {/* <div className="relative z-20 bg-gradient-to-r from-blue-950 via-blue-800 to-blue-600 dark:from-slate-900 dark:via-blue-950 dark:to-blue-900 text-white">
         <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">

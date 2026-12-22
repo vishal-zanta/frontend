@@ -16,7 +16,7 @@ export default function TopBar() {
       : "Bihar Sahyog Portal & Helpline 1100 (Toll-Free) is available 24×7 for citizen assistance. Register your grievance online or track grievance status in real-time.");
 
   return (
-    <div className="w-full">
+    <div className="w-full light-only">
       {/* Top Notice Marquee Bar */}
       <div className="bg-[#1C4D8D] text-white text-xs py-1.5 px-4 sm:px-8 flex items-center gap-2.5 sm:gap-3 overflow-hidden border-b border-blue-900/40">
         <div className="flex items-center gap-1.5 bg-amber-500 text-slate-950 font-bold text-[10px] sm:text-[11px] px-2 py-0.5 rounded shrink-0 uppercase tracking-wide shadow-sm z-10">

@@ -4,7 +4,7 @@ import Login from "./Login";
 
 export default function PortalHome() {
   return (
-    <HomeLayout>
+    <HomeLayout isLightOnly>
       <Login />
     </HomeLayout>
   );

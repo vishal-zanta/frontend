@@ -228,6 +228,7 @@ export default function Login() {
   if (!!roles) {
     return (
       <AuthLayout
+        isLightOnly
         icon={LogIn}
         title={t("Sahyog Helpline Portal", "सहयोग हेल्पलाइन पोर्टल")}
         subtitle={t("Log in to your account", "अपने खाते में लॉग इन करें")}
@@ -257,6 +258,7 @@ export default function Login() {
 
   return (
     <AuthLayout
+      isLightOnly
       icon={LogIn}
       title={t("Sahyog Helpline Portal", "सहयोग हेल्पलाइन पोर्टल")}
       subtitle={

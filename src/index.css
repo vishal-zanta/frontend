@@ -64,6 +64,31 @@
     --input: 217 33% 20%;
     --ring: 217 91% 45%;
   }
+
+  .light-only {
+    color-scheme: light;
+    background-color: hsl(210 40% 96.1%);
+    color: hsl(222 47% 11%);
+    --background: 210 40% 96.1%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 56% 20%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 90%;
+    --secondary-foreground: 222 47% 20%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 217 91% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 222 56% 20%;
+  }
 }
 
 @layer base {

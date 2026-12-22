@@ -13,7 +13,7 @@ export default function HeaderBranding() {
     : "/login";
 
   return (
-    <header className="bg-white py-3.5 px-4 sm:px-8 border-b border-slate-200 shadow-2xs">
+    <header className="light-only bg-white py-3.5 px-4 sm:px-8 border-b border-slate-200 shadow-2xs">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Left Branding Group */}
         <a

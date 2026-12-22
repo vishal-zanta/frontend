@@ -6,10 +6,13 @@ export default function AuthLayout({
   subtitle,
   footer,
   children,
+  isLightOnly = false,
 }) {
   return (
-    <div className="w-full flex items-center justify-center p-3 sm:p-6">
-      <div className="w-full max-w-md">
+    <div
+      className={`${isLightOnly ? "light-only " : ""}w-full flex items-center justify-center p-3 sm:p-6 bg-transparent`}
+    >
+      <div className="w-full max-w-md ">
         <div className="text-center mb-6 sm:mb-8">
           {/* <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary mb-4">
             <Icon
