@@ -274,7 +274,7 @@ export default function Login() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4 ">
         {loginMode === "email" ? (
           <div className="space-y-2">
             <Label htmlFor="email">{t("Email Address", "ईमेल पता")}</Label>
@@ -291,8 +291,9 @@ export default function Login() {
                 placeholder={t("you@bihar.gov.in", "you@bihar.gov.in")}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="pl-10 h-12"
+                className="pl-10 h-12 light-only"
                 required
+                
               />
             </div>
           </div>
@@ -317,7 +318,7 @@ export default function Login() {
                 onChange={(e) =>
                   setLoginId((e.target.value || "").toUpperCase())
                 }
-                className="pl-10 h-12"
+                className="pl-10 h-12 light-only"
                 required
               />
             </div>
@@ -339,7 +340,7 @@ export default function Login() {
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="pl-10 pr-10 h-12"
+              className="pl-10 pr-10 h-12 light-only"
               required
             />
             <button
@@ -380,7 +381,7 @@ export default function Login() {
                     .slice(0, 5);
                   setExtension(numericVal);
                 }}
-                className="pl-10 h-12"
+                className="pl-10 h-12 light-only"
                 required
               />
             </div>

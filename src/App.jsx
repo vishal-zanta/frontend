@@ -30,6 +30,7 @@ import TrackCCMComplaint from "./pages/crm/track-ccm-complaint";
 import Inmail from "./pages/crm/inmail";
 import MyBreaks from "./pages/crm/my-breaks";
 import TrackAgent from "./pages/crm/track-agent";
+import CRMTasks from "./pages/crm/tasks";
 import AdminDashboard from "./pages/admin/dashboard";
 import OperationalDashboards from "./pages/admin/operational-dashboard";
 import AIReports from "./pages/admin/AIReports";
@@ -245,6 +246,16 @@ const router = createBrowserRouter([
                 element: (
                   <PermissionChecker permission={PERMISSIONS.CALL_STATS}>
                     <CallStats />
+                  </PermissionChecker>
+                ),
+              },
+              {
+                path: "tasks",
+                element: (
+                  <PermissionChecker
+                    rolePermission={{ include: [...CCE_ROLES] }}
+                  >
+                    <CRMTasks />
                   </PermissionChecker>
                 ),
               },

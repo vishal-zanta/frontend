@@ -33,6 +33,7 @@ import ComplaintEmailDetails from "./ComplaintEmailDetails";
 import useGetFileSize from "@/hooks/query/useGetFileSize";
 import ComplaintInteractionBtn from "./ComplaintInteractionBtn";
 import TimelineDownloadButton from "@/components/TimelineDownloadButton";
+import CreateTaskButton from "@/pages/crm/tasks/components/CreateTaskButton";
 
 export default function ComplaintDetailView({
   selected,
@@ -431,6 +432,7 @@ export default function ComplaintDetailView({
                 complaintId={c?.grievanceId || c?.internalId || c?._id || selectedId}
               />
             )}
+            <CreateTaskButton grievanceId={c?._id} grievanceLabel={displayId} />
             <ComplaintInteractionBtn id={c?._id}/>
           </div>
           

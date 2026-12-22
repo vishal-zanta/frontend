@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { StatusBadge, TypeBadge, SourceBadge } from "@/components/Badges";
 import ComplaintTimeline from "@/components/ComplaintTimeline";
 import TimelineDownloadButton from "@/components/TimelineDownloadButton";
+import CreateTaskButton from "@/pages/crm/tasks/components/CreateTaskButton";
 import CallCitizenButton from "@/components/complaints/CallCitizenButton";
 import {
   MapPin,
@@ -379,10 +380,16 @@ const EducationDepartmentDetailView = ({ data }) => {
                 )}
                 icon={Clock}
                 action={
-                  <TimelineDownloadButton
-                    targetRef={timelineRef}
-                    complaintId={externalId}
-                  />
+                  <div className="flex items-center gap-2">
+                    <TimelineDownloadButton
+                      targetRef={timelineRef}
+                      complaintId={externalId}
+                    />
+                    <CreateTaskButton
+                      grievanceId={data?._id}
+                      grievanceLabel={externalId}
+                    />
+                  </div>
                 }
               >
                 <div ref={timelineRef} className="pt-2">

@@ -23,6 +23,7 @@ import {
   MessageSquare,
   Coffee,
   UserCheck,
+  ListTodo,
 } from "lucide-react";
 import { PORTAL_META } from "@/lib/biharData";
 import {
@@ -200,6 +201,13 @@ export const sidebarSections = [
         path: "/crm/incoming-call",
         icon: Phone,
         // permissions: PERMISSIONS.INCOMING_CALL,
+        rolePermissions: { include: [...CCE_ROLES] },
+      },
+      {
+        label: "My Tasks",
+        labelHindi: "मेरे कार्य",
+        path: "/crm/tasks",
+        icon: ListTodo,
         rolePermissions: { include: [...CCE_ROLES] },
       },
       {
