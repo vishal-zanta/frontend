@@ -59,7 +59,7 @@ export function CallProvider({ children }) {
       return response?.data?.data ?? response?.data ?? response;
     },
     enabled: Boolean(profiledata?.isCRM),
-    refetchInterval: 20000,
+    refetchInterval: 10000,
     refetchIntervalInBackground: true,
   });
 
@@ -97,10 +97,11 @@ export function CallProvider({ children }) {
     }
   }, []);
 
-  // 1. Initial State Restoration: Only sets initialStates on first load/mount from status data
+  // 1. Initial State Restoration & Poll Sync
   useEffect(() => {
-    if (!responseData || isInitialRestoreDone.current) return;
-    isInitialRestoreDone.current = true;
+    if (!responseData) return;
+    // if (!responseData || isInitialRestoreDone.current) return;
+    // isInitialRestoreDone.current = true;
 
     if (mapped.callState === "idle") {
       setCallState("idle");
@@ -150,7 +151,10 @@ export function CallProvider({ children }) {
           );
       }
 
-      setCallDetails(restoredDetails);
+      setCallDetails((prev) => ({
+        ...restoredDetails,
+        screenPop: active?.screenPop || prev?.screenPop || null,
+      }));
     }
   }, [responseData, mapped, playRingtone]);
 
@@ -181,6 +185,7 @@ export function CallProvider({ children }) {
         callStartTime: data?.timestamp || new Date().toISOString(),
         screenPop: data?.screenPop || null,
       });
+      refetchStatus();
     });
 
     // 2. call:answered (Start Call Timer)
@@ -197,6 +202,7 @@ export function CallProvider({ children }) {
           data?.timestamp || prev?.callStartTime || new Date().toISOString(),
         screenPop: data?.screenPop || prev?.screenPop || null,
       }));
+      refetchStatus();
     });
 
     // 3. call:dropped (Call Disconnected)
@@ -211,6 +217,7 @@ export function CallProvider({ children }) {
       // setIsMuted(false);
       // setIsRecording(true);
       setCallDetails(null);
+      refetchStatus();
     });
 
     // 4. call:hold

@@ -26,7 +26,9 @@ export const checkIsAvayaReady = (avayaStatus) => {
  */
 export const mapAgentStatusResponse = (rawResponse) => {
   // Support nested axios responses: res?.data?.data or res?.data or res
+
   const data = rawResponse?.data?.data ?? rawResponse?.data ?? rawResponse ?? {};
+  console.log({data})
   const avayaStatus = data?.avayaStatus ?? {};
   const isAvayaReady = checkIsAvayaReady(avayaStatus);
 
@@ -37,6 +39,12 @@ export const mapAgentStatusResponse = (rawResponse) => {
 
   const callStatus = String(activeCall?.status || "").toUpperCase().trim();
   const callDisposition = String(activeCall?.disposition || "").toUpperCase().trim();
+  const avayaCallStatus = String(
+    avayaStatus?.callStatus || avayaStatus?.callDetails?.status || "",
+  )
+    .toUpperCase()
+    .trim();
+  const isRinging = unifiedStatus === "RINGING" || avayaCallStatus === "RINGING";
 
   let callState = "idle";
   let isHold = false;
@@ -60,14 +68,11 @@ export const mapAgentStatusResponse = (rawResponse) => {
       isHold = false;
     }
     // 2. Ringing state
-    else if (
-      (unifiedStatus === "RINGING" ) &&
-      avayaState === "ON_CALL"
-    ) {
+    else if (isRinging && avayaState === "ON_CALL") {
       callState = "ringing";
     }
     // 3. On Call state (Avaya state is ON_CALL or active call ongoing)
-    else if (avayaState === "ON_CALL" && unifiedStatus !== "RINGING" ) {
+    else if (avayaState === "ON_CALL" && !isRinging) {
       // Check for Hold vs Active Call
       if (callDisposition.includes("HOLD") || callStatus.includes("HOLD")) {
         callState = "connected";
