@@ -2,6 +2,7 @@ import React from "react";
 import { Coffee, Clock, Calendar, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/context/LanguageContext";
+import { getLocalizedBreakReason } from "../index";
 
 export default function MyBreaksCards({ breaks = [] }) {
   const { t } = useLanguage();
@@ -87,6 +88,14 @@ export default function MyBreaksCards({ breaks = [] }) {
                 </span>
                 <span className="font-medium text-foreground">
                   {b.endTime ? new Date(b.endTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : (isOngoing ? t("Ongoing...", "प्रक्रियाधीन...") : (b.end || "N/A"))}
+                </span>
+              </div>
+              <div className="col-span-2">
+                <span className="text-muted-foreground block mb-0.5">
+                  {t("Reason", "कारण")}
+                </span>
+                <span className="font-medium text-foreground">
+                  {getLocalizedBreakReason(b.breakReason, t)}
                 </span>
               </div>
             </div>

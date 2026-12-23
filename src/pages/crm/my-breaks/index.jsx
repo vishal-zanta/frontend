@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
-import { Clock, Calendar, Search } from "lucide-react";
+import { Clock, Calendar, Search, FileSpreadsheet } from "lucide-react";
 import PortalLayout from "@/components/PortalLayout";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -18,6 +19,21 @@ import usePagination from "@/hooks/usePagination";
 import useIsMobile from "@/hooks/useIsMobile";
 import { useGetMyBreaks } from "./hooks";
 import MyBreaksCards from "./components/MyBreaksCards";
+
+export const BREAK_REASON_HINDI_MAP = {
+  "Follow up": "फॉलो अप",
+  Washroom: "शौचालय",
+  "Lunch Break": "लंच ब्रेक",
+  "TL Briefing": "टीएल ब्रीफिंग",
+  "KT Training": "केटी प्रशिक्षण",
+  "Tea Break": "चाय ब्रेक",
+};
+
+export const getLocalizedBreakReason = (reason, t) => {
+  if (!reason) return "N/A";
+  const hi = BREAK_REASON_HINDI_MAP[reason] || reason;
+  return t ? t(reason, hi) : reason;
+};
 
 export default function MyBreaks() {
   const { t } = useLanguage();
@@ -135,6 +151,7 @@ export default function MyBreaks() {
     { id: "startTime", label: t("Start Time", "शुरू होने का समय") },
     { id: "endTime", label: t("End Time", "समाप्ति समय") },
     { id: "duration", label: t("Duration", "अवधि") },
+    { id: "breakReason", label: t("Reason", "कारण") },
   ];
 
   const tableBody = filtered.map((b) => ({
@@ -182,7 +199,74 @@ export default function MyBreaks() {
       value: b.durationFormatted,
       className: "font-semibold text-foreground",
     },
+    breakReason: {
+      value: getLocalizedBreakReason(b.breakReason, t),
+      className: "text-foreground",
+    },
   }));
+
+  const handleDownloadExcel = () => {
+    const columns = [
+      { label: t("Break #", "ब्रेक #"), getValue: (b) => `#${b.breakNumber}` },
+      {
+        label: t("Date", "दिनांक"),
+        getValue: (b) =>
+          b.startTime
+            ? new Date(b.startTime).toLocaleDateString([], {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })
+            : "N/A",
+      },
+      {
+        label: t("Start Time", "शुरू होने का समय"),
+        getValue: (b) =>
+          b.startTime
+            ? new Date(b.startTime).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+              })
+            : "N/A",
+      },
+      {
+        label: t("End Time", "समाप्ति समय"),
+        getValue: (b) =>
+          b.endTime
+            ? new Date(b.endTime).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+              })
+            : b.isOngoing
+              ? t("Ongoing...", "प्रक्रियाधीन...")
+              : "N/A",
+      },
+      { label: t("Duration", "अवधि"), getValue: (b) => b.durationFormatted },
+      {
+        label: t("Reason", "कारण"),
+        getValue: (b) => getLocalizedBreakReason(b.breakReason, t),
+      },
+    ];
+
+    const header = columns.map((c) => `"${String(c.label).replace(/"/g, '""')}"`).join(",");
+    const rows = filtered.map((row) =>
+      columns
+        .map((c) => `"${String(c.getValue(row) ?? "").replace(/"/g, '""')}"`)
+        .join(","),
+    );
+    const csv = "\uFEFF" + [header, ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `my-breaks-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
   return (
     // <PortalLayout role="crm">
@@ -194,7 +278,19 @@ export default function MyBreaks() {
           "Track your break sessions and duration history.",
           "अपने ब्रेक सत्र और ब्रेक अवधि का इतिहास देखें।",
         )}
-      />
+      >
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={handleDownloadExcel}
+          disabled={filtered.length === 0}
+          title={t("Download Excel", "एक्सेल डाउनलोड करें")}
+          className="hover:bg-emerald-500/10 border-border hover:border-emerald-500/30 hover:text-emerald-600 transition-colors cursor-pointer"
+        >
+          <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
+        </Button>
+      </SectionTitle>
 
       {/* Filter Bar */}
       {/* <div className="bg-card rounded-xl border border-border p-3 xs:p-4 flex flex-col xs:flex-row flex-wrap items-stretch xs:items-center justify-between gap-2.5 sm:gap-3">
