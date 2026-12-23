@@ -29,12 +29,12 @@ export default function DashboardHeader({
         </div>
         {profiledata?.isCCE && (
           <div className="flex items-center gap-2 xs:gap-3 w-full sm:w-auto">
-            <Link to="/crm/incoming-call" className="flex-1 sm:flex-none">
+            {/* <Link to="/crm/incoming-call" className="flex-1 sm:flex-none">
               <Button className="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs xs:text-sm px-2.5 py-1.5 xs:px-3 xs:py-2 sm:px-4">
                 <Phone className="w-3.5 h-3.5 xs:w-4 xs:h-4 mr-1 xs:mr-1.5" />{" "}
                 {t("Incoming Call", "प्राप्त कॉल")}
               </Button>
-            </Link>
+            </Link> */}
             <Link to="/crm/raise" className="flex-1 sm:flex-none">
               <Button className="w-full bg-card text-primary hover:bg-white/90 text-xs xs:text-sm px-2.5 py-1.5 xs:px-3 xs:py-2 sm:px-4">
                 <Headphones className="w-3.5 h-3.5 xs:w-4 xs:h-4 mr-1 xs:mr-1.5" />{" "}
