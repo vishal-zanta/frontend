@@ -2,7 +2,7 @@ import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const Footer = () => {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <footer>
@@ -13,18 +13,17 @@ const Footer = () => {
             alt={t("Government of Bihar", "बिहार सरकार")}
           />
           <h2 data-en="Bihar Sahyog<br>Helpline">
-            {lang === "en" ? (
+            {t(
               <>
                 Bihar Sahyog
                 <br />
                 Helpline
-              </>
-            ) : (
+              </>,
               <>
                 बिहार सहयोग
                 <br />
                 हेल्पलाइन
-              </>
+              </>,
             )}
           </h2>
           <span data-en="Government of Bihar">
@@ -61,7 +60,7 @@ const Footer = () => {
             {t("Official address", "आधिकारिक पता")}
           </h3>
           <p data-en="Sahyog Helpline<br>11th Floor, Biscomaun Tower<br>West Gandhi Maidan<br>Patna, Bihar – 800001">
-            {lang === "en" ? (
+            {t(
               <>
                 Sahyog Helpline
                 <br />
@@ -70,8 +69,7 @@ const Footer = () => {
                 West Gandhi Maidan
                 <br />
                 Patna, Bihar – 800001
-              </>
-            ) : (
+              </>,
               <>
                 सहयोग हेल्पलाइन
                 <br />
@@ -80,7 +78,7 @@ const Footer = () => {
                 पश्चिम गांधी मैदान
                 <br />
                 पटना, बिहार - 800001
-              </>
+              </>,
             )}
           </p>
         </div>
@@ -94,14 +92,13 @@ const Footer = () => {
           )}
         </span>
         <span data-en="Original portal designed & developed by BSEDC (BELTRON)">
-          {lang === "en" ? (
+          {t(
             <>
               Original portal designed & developed by <b>BSEDC (BELTRON)</b>
-            </>
-          ) : (
+            </>,
             <>
               मूल पोर्टल <b>BSEDC (BELTRON)</b> द्वारा डिज़ाइन एवं विकसित
-            </>
+            </>,
           )}
         </span>
       </div>
