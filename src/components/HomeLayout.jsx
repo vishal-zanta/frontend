@@ -1,8 +1,10 @@
 import React from "react";
 import { PORTAL_META, DASHBOARD_KPIS } from "@/lib/biharData";
 import { useLanguage } from "@/context/LanguageContext";
-import TopBar from "@/pages/sahyog/layouts/TopBar";
-import HeaderBranding from "@/pages/sahyog/layouts/HeaderBranding";
+import "@/pages/sahyog-variants/2/sahyog-variation-2.css";
+import Header from "@/pages/sahyog-variants/2/components/Header";
+import Footer from "@/pages/sahyog-variants/2/components/Footer";
+import Disclaimer from "@/pages/sahyog-variants/2/components/Disclaimer";
 
 const HomeLayout = ({ children, isHidePhoto = false, isLightOnly = false }) => {
   const { t } = useLanguage();
@@ -58,8 +60,22 @@ const HomeLayout = ({ children, isHidePhoto = false, isLightOnly = false }) => {
         </div>
       </div> */}
 
-      <TopBar />
-      <HeaderBranding />
+      {/* SVG Icon Definitions for Sahyog Variant 2 Footer */}
+      <svg className="symbols" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <symbol id="phone" viewBox="0 0 24 24">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z" />
+          </symbol>
+          <symbol id="mail" viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m2 6 10 7 10-7" />
+          </symbol>
+        </defs>
+      </svg>
+
+      <div style={{ minHeight: "auto" }} className="sahyog-variant-2 bg-white border-b border-[#d8dedf]">
+        <Header />
+      </div>
 
       {/* Main content - CM card on left, Login form on right */}
       <div
@@ -98,6 +114,11 @@ const HomeLayout = ({ children, isHidePhoto = false, isLightOnly = false }) => {
             `सहयोग हेल्पलाइन पोर्टल - ${PORTAL_META.version} - बिहार सरकार - सर्वाधिकार सुरक्षित`,
           )}
         </div>
+      </div>
+
+      <div style={{ minHeight: "auto" }} className="sahyog-variant-2">
+        <Footer />
+        <Disclaimer />
       </div>
     </div>
   );

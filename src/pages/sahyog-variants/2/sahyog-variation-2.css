@@ -1,0 +1,259 @@
+/* Scoped Styles for Bihar Sahyog Variant 2 Header, Footer, and Disclaimer */
+.sahyog-variant-2 {
+  --navy: #113859;
+  --ink: #14344c;
+  --blue: #255784;
+  --orange: #f77b10;
+  --green: #008878;
+  --cream: #faf7ee;
+  --line: #d8dedf;
+  --muted: #647684;
+  font-family: Inter, "Noto Sans Devanagari", sans-serif;
+}
+
+.sahyog-variant-2 .wrap {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.symbols {
+  display: none;
+}
+
+/* Header */
+.sahyog-variant-2 .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  position: relative;
+  z-index: 40;
+}
+
+.sahyog-variant-2 .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.sahyog-variant-2 .brand img {
+  width: 40px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.sahyog-variant-2 .brand strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.sahyog-variant-2 .brand span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.sahyog-variant-2 .menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sahyog-variant-2 .header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sahyog-variant-2 .header nav a {
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.sahyog-variant-2 .header nav a:hover {
+  color: var(--orange);
+}
+
+.sahyog-variant-2 .header .login {
+  padding: 8px 14px;
+  background: var(--navy);
+  color: white;
+  border-radius: 3px;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sahyog-variant-2 .header .login:hover {
+  color: white;
+  background: var(--blue);
+}
+
+.sahyog-variant-2 .nav-language {
+  border-left: 1px solid #cbd4d8;
+  padding-left: 14px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .sahyog-variant-2 .menu-toggle {
+    display: inline-flex;
+  }
+
+  .sahyog-variant-2 nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 0 12px 28px rgba(17, 56, 89, 0.12);
+    z-index: 50;
+  }
+
+  .sahyog-variant-2 nav.is-open {
+    display: flex;
+  }
+}
+
+/* Footer */
+.sahyog-variant-2 footer {
+  background: #0d1b2a;
+  color: #cbd5e1;
+  padding: 40px 0 22px;
+  font-size: 0.85rem;
+}
+
+.sahyog-variant-2 .footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sahyog-variant-2 .footer-brand img {
+  height: 44px;
+  margin-bottom: 10px;
+}
+
+.sahyog-variant-2 .footer-brand h2 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 4px;
+}
+
+.sahyog-variant-2 .footer-brand span {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.sahyog-variant-2 footer h3 {
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sahyog-variant-2 footer h3::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.sahyog-variant-2 .footer-phone,
+.sahyog-variant-2 .footer-mail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e2e8f0;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.sahyog-variant-2 .footer-phone svg,
+.sahyog-variant-2 .footer-mail svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.sahyog-variant-2 .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+/* Disclaimer */
+.sahyog-variant-2 .disclaimer {
+  width:100%;
+  /* margin-inline: "auto"; */
+  max-width: none;
+  margin: 0;
+  padding: 16px;
+  background: #101e35;
+  color: #afc1d6;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.sahyog-variant-2 .disclaimer>div{
+    max-width: min(1240px, 100% - 48px);
+    margin-inline:auto;
+}
+
+.sahyog-variant-2 .disclaimer > div > b {
+  color: #ffd197;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .sahyog-variant-2 .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
