@@ -710,7 +710,7 @@ export default function ComplaintMap({
   );
 }
 
-const ComplaintByPlaceDialog = ({ open, setOpen, place, districtId }) => {
+export const ComplaintByPlaceDialog = ({ open, setOpen, place, districtId }) => {
   const { t } = useLanguage();
 
   return (
@@ -723,8 +723,11 @@ const ComplaintByPlaceDialog = ({ open, setOpen, place, districtId }) => {
           </DialogTitle>
         </DialogHeader>
         <div className="mt-4 px-4 sm:px-6 pb-6">
-          <RecentComplaintsSection
+           <RecentComplaintsSection
             params={districtId ? { district: districtId } : {}}
+            options={{
+              enabled : !!open
+            }}
           />
         </div>
       </DialogContent>

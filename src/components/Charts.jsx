@@ -71,6 +71,7 @@ export function BarChartCard({
           height,
         }}
       >
+        
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
@@ -86,6 +87,10 @@ export function BarChartCard({
               tick={{ fontSize: xLabelFontSize }}
               stroke="#94a3b8"
               interval={0}
+              tickFormatter={(val) => {
+                const str = String(val ?? "");
+                return str.length > 18 ? `${str.slice(0, 16)}…` : str;
+              }}
               {...xAxisProps}
             />
             <YAxis tick={{ fontSize: yLabelFontSize }} stroke="#94a3b8" />

@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import moment from "moment";
 import LoaderErrWrapper from "@/components/LoaderErrWrapper";
-import { getTrendProps } from "@/utils/helpers";
+import { getTrendProps, getEntityLabel } from "@/utils/helpers";
 import { useGetPerformanceDashboard } from "./operational-dashboard/hooks";
+import { useGetDistricts } from "./master-data/hooks";
 import {
   PERFORMANCE_DATA,
   ULB_INTELLIGENCE,
@@ -30,6 +31,14 @@ export default function PerformanceDashboard() {
   const [period, setPeriod] = useState("today");
   const [dateRange, setDateRange] = useState({});
   const [filters, setFilters] = useState({});
+  const [selectedDistrict, setSelectedDistrict] = useState("");
+
+  const { data: districtsRes } = useGetDistricts();
+  const districtsList = Array.isArray(districtsRes?.data?.data)
+    ? districtsRes.data.data
+    : Array.isArray(districtsRes?.data)
+      ? districtsRes.data
+      : [];
 
   const { data: rolesApiData } = useGetRoles(
     [],
@@ -100,6 +109,7 @@ export default function PerformanceDashboard() {
     }),
     ...(filters?.role && { role: filters.role }),
     ...(filters?.user && { user: filters.user }),
+    ...(selectedDistrict && { district: selectedDistrict }),
   });
 
   const apiData = performanceData?.data?.data || {};
@@ -254,6 +264,21 @@ export default function PerformanceDashboard() {
             "SLA compliance by service category",
             "सेवा श्रेणी द्वारा एसएलए अनुपालन",
           )}
+          actions={
+            <select
+              value={selectedDistrict}
+              onChange={(e) => setSelectedDistrict(e.target.value)}
+              aria-label={t("Select District", "जिला चुनें")}
+              className="h-8 px-2.5 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+            >
+              <option value="">{t("All", "सभी")}</option>
+              {districtsList.map((d) => (
+                <option key={d._id} value={d._id}>
+                  {getEntityLabel(d, t)}
+                </option>
+              ))}
+            </select>
+          }
         >
           <BarChartCard
             data={serviceWiseData}

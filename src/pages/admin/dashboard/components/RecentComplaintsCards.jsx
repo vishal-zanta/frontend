@@ -3,6 +3,7 @@ import { ComplaintId } from "@/components/ComplaintDetailDialog";
 import { StatusBadge, PriorityBadge } from "@/components/Badges";
 import { useLanguage } from "@/context/LanguageContext";
 import { getEntityLabel } from "@/utils/helpers";
+import moment from "moment";
 
 export default function RecentComplaintsCards({ complaints = [] }) {
   const { t } = useLanguage();
@@ -63,6 +64,16 @@ export default function RecentComplaintsCards({ complaints = [] }) {
                   </span>
                   <span className="font-medium text-foreground text-xs block truncate mt-0.5">
                     {serviceName}
+                  </span>
+                </div>
+                <div className="col-span-2">
+                  <span className="text-muted-foreground block text-[10px] uppercase font-medium">
+                    {t("Registration Date", "पंजीकरण तिथि")}
+                  </span>
+                  <span className="font-medium text-foreground text-xs block truncate mt-0.5">
+                    {c.createdAt && moment(c.createdAt).isValid()
+                      ? moment(c.createdAt).format("DD MMM YYYY, hh:mm A")
+                      : "N/A"}
                   </span>
                 </div>
               </div>

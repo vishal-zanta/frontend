@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { ChartCard } from "@/components/ChartCard";
-import ComplaintMap from "@/components/ComplaintMap";
+import ComplaintMap, { ComplaintByPlaceDialog } from "@/components/ComplaintMap";
 import ExportButton from "@/components/ExportButton";
 import { useLanguage } from "@/context/LanguageContext";
 import { getEntityLabel } from "@/utils/helpers";
@@ -16,7 +16,12 @@ const districtExportColumns = [
 
 export default function MapAndDistrictSection({ districtData }) {
   const { t } = useLanguage();
-  let dataList =( districtData || []).map(v=> ({...v, _id :getEntityLabel(v, t)}));
+  const [selectedDistrict, setSelectedDistrict] = useState(null);
+  let dataList = (districtData || []).map((v) => ({
+    ...v,
+    districtId: v._id,
+    _id: getEntityLabel(v, t),
+  }));
 
   return (
     <div className="space-y-6">
@@ -59,7 +64,16 @@ export default function MapAndDistrictSection({ districtData }) {
             </thead>
             <tbody className="divide-y divide-border">
               {dataList.map((d, i) => (
-                <tr key={i} className="hover:bg-muted/30">
+                <tr
+                  key={i}
+                  onClick={() =>
+                    setSelectedDistrict({
+                      districtId: d.districtId,
+                      place: getEntityLabel(d) || "-",
+                    })
+                  }
+                  className="hover:bg-muted/30 cursor-pointer"
+                >
                   <td className="px-3 py-2 font-medium">{getEntityLabel(d) || "-"}</td>
                   <td className="px-3 py-2 text-right font-semibold">
                     {(d.total || 0).toLocaleString("en-IN")}
@@ -82,6 +96,15 @@ export default function MapAndDistrictSection({ districtData }) {
           </table>
         </div>
       </ChartCard>
+
+      <ComplaintByPlaceDialog
+        open={Boolean(selectedDistrict)}
+        setOpen={(open) => {
+          if (!open) setSelectedDistrict(null);
+        }}
+        place={selectedDistrict?.place}
+        districtId={selectedDistrict?.districtId}
+      />
     </div>
   );
 }

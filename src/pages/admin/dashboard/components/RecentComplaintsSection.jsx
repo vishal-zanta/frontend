@@ -10,8 +10,9 @@ import MyTable from "@/components/MyTable";
 import useIsMobile from "@/hooks/useIsMobile";
 import RecentComplaintsCards from "./RecentComplaintsCards";
 import { getEntityLabel } from "@/utils/helpers";
+import moment from "moment";
 
-export default function RecentComplaintsSection({params= {}}) {
+export default function RecentComplaintsSection({params= {}, options={}}) {
   const { t } = useLanguage();
   const isMobile = useIsMobile();
   const pageProps = usePagination(1);
@@ -19,7 +20,7 @@ export default function RecentComplaintsSection({params= {}}) {
     page: pageProps.page,
     limit: pageProps.limit,
     ...params,
-  });
+  }, options);
 
   const complaints = data?.data?.docs || [];
   const totalPages = data?.data?.pagination?.totalPages || 1;
@@ -29,6 +30,7 @@ export default function RecentComplaintsSection({params= {}}) {
     { id: "citizen", label: t("Citizen", "नागरिक") },
     { id: "service", label: t("Service", "सेवा") },
     { id: "district", label: t("District", "जिला") },
+    { id: "createdAt", label: t("Registration Date", "पंजीयन तिथि") },
     { id: "status", label: t("Status", "स्थिति") },
     { id: "priority", label: t("Priority", "प्राथमिकता") },
   ];
@@ -39,6 +41,7 @@ export default function RecentComplaintsSection({params= {}}) {
       getEntityLabel(c.classification?.service || c.classification?.subService?.service, t) || "N/A";
     const districtName =
       getEntityLabel(c?.location?.district || c.address?.district, t) || "N/A";
+      const createdAt = moment(c.createdAt).format("DD-MM-YYYY")
 
     return {
       id: {
@@ -54,6 +57,10 @@ export default function RecentComplaintsSection({params= {}}) {
       },
       district: {
         value: districtName,
+        className: "text-muted-foreground",
+      },
+       createdAt: {
+        value: createdAt,
         className: "text-muted-foreground",
       },
       status: {
