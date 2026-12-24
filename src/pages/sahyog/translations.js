@@ -16,7 +16,7 @@ export const translations = {
       govt: "बिहार सरकार",
       citizenLogin: "नागरिक लॉगिन",
       officerLogin: "विभागीय लॉगिन",
-      cceLogin: "कार्यालय लॉगिन",
+      cceLogin: "नागरिक सहायता लॉगिन",
     },
     navbar: {
       home: "मुख्य पृष्ठ",
@@ -200,7 +200,7 @@ export const translations = {
       govt: "Government of Bihar",
       citizenLogin: "Citizen Login",
       officerLogin: "Department Login",
-      cceLogin: "Office Login",
+      cceLogin: "Citizen Support Login",
     },
     navbar: {
       home: "Home Page",

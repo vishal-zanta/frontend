@@ -96,9 +96,9 @@ const Header = () => {
         <Link
           to="/?role=cce"
           onClick={() => setMobileMenuOpen(false)}
-          data-en="Office login"
+          data-en="Citizen Support Login"
         >
-          {t("Office login", "कार्यालय लॉगिन")}
+          {t("Citizen Support Login", "नागरिक सहायता लॉगिन")}
         </Link>
         <a
           href={`${citizenBase}login`}

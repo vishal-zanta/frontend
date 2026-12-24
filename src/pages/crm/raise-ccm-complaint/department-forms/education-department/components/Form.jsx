@@ -131,6 +131,7 @@ const Form = ({ fields, isLoading }) => {
               label={t("Cluster", "क्लस्टर")}
               placeholder={t("Select Cluster", "क्लस्टर चुनें")}
               options={fields?.clusterCode || fields?.cluster || []}
+              disabled
             />
             <PanchayatCode />
             <VillageCode />
@@ -140,6 +141,8 @@ const Form = ({ fields, isLoading }) => {
               label={t("Teacher", "शिक्षक")}
               placeholder={t("Select Teacher", "शिक्षक चुनें")}
               options={fields?.teacherCode || fields?.teacher || []}
+              disabled
+
             />
           </div>
         </div>
