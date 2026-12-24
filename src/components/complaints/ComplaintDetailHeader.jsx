@@ -192,6 +192,14 @@ export default function ComplaintDetailHeader({
                   />
                 </>
               )}
+              {c?.isRepeated === true && (
+                <Badge
+                  variant="outline"
+                  className="text-[10px] font-medium tracking-wide text-nowrap w-fit bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20"
+                >
+                  {t("Repeated", "दोहराई गई")}
+                </Badge>
+              )}
             </div>
           )}
           {isResolved && (
@@ -299,6 +307,14 @@ export default function ComplaintDetailHeader({
                   />
                 )}
               </>
+            )}
+            {c?.isRepeated === true && (
+              <Badge
+                variant="outline"
+                className="text-[10px] font-medium tracking-wide text-nowrap w-fit bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20"
+              >
+                {t("Repeated", "दोहराई गई")}
+              </Badge>
             )}
           </div>
         </div>
