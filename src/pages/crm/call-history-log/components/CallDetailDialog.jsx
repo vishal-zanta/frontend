@@ -15,7 +15,7 @@ import {
   FileText,
   Volume2,
   VolumeX,
-  Download,
+  Play,
   ShieldCheck,
   Calendar,
   Activity,
@@ -169,32 +169,16 @@ export default function CallDetailDialog({
                 href={getAudioUrl(call.recordingUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                download
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-card border border-border hover:bg-muted text-foreground transition-colors shadow-xs"
-                title={t("Download Recording", "रिकॉर्डिंग डाउनलोड करें")}
+                title={t("Play Recording", "रिकॉर्डिंग चलाएं")}
               >
-                <Download className="w-3.5 h-3.5 text-primary" />
-                <span>{t("Download", "डाउनलोड")}</span>
+                <Play className="w-3.5 h-3.5 text-primary" />
+                <span>{t("Play Recording", "रिकॉर्डिंग चलाएं")}</span>
               </a>
             </div>
-
-            {/* Native HTML5 Audio Player */}
-            <div className="pt-1">
-              <audio
-                controls
-                preload="metadata"
-                className="w-full h-10 accent-primary focus:outline-none rounded-lg"
-                src={getAudioUrl(call.recordingUrl)}
-              >
-                {t(
-                  "Your browser does not support the audio element.",
-                  "आपका ब्राउज़र ऑडियो तत्व का समर्थन नहीं करता।",
-                )}
-              </audio>
-            </div>
-            <p className="text-[11px] font-mono text-muted-foreground truncate">
+            {/* <p className="text-[11px] font-mono text-muted-foreground truncate">
               {call.recordingUrl}
-            </p>
+            </p> */}
           </div>
         ) : (
           <div className="p-3.5 rounded-xl bg-muted/40 border border-border text-xs text-muted-foreground flex items-center gap-2.5">

@@ -10,7 +10,7 @@ import {
   User,
   Phone,
   Volume2,
-  Download,
+  Play,
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -401,29 +401,17 @@ export default function ComplaintInteractionBtn({ id, className = "" }) {
                                         href={getAudioUrl(call.recordingUrl)}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        download
                                         className="text-primary hover:underline flex items-center gap-1 text-[11px] font-medium cursor-pointer"
                                         title={t(
-                                          "Download Recording",
-                                          "रिकॉर्डिंग डाउनलोड करें",
+                                          "Play Recording",
+                                          "रिकॉर्डिंग चलाएं",
                                         )}
                                       >
-                                        <Download className="w-3 h-3" />
-                                        {t("Download", "डाउनलोड")}
+                                        <Play className="w-3 h-3" />
+                                        {t("Play Recording", "रिकॉर्डिंग चलाएं")}
                                       </a>
                                     </div>
                                   </div>
-                                  <audio
-                                    controls
-                                    preload="metadata"
-                                    className="w-full h-8 max-w-full accent-primary focus:outline-none"
-                                    src={getAudioUrl(call.recordingUrl)}
-                                  >
-                                    {t(
-                                      "Your browser does not support the audio element.",
-                                      "आपका ब्राउज़र ऑडियो तत्व का समर्थन नहीं करता।",
-                                    )}
-                                  </audio>
                                 </div>
                               )}
                             </div>
