@@ -1,5 +1,6 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import FooterAddMap from "./FooterAddMap";
 
 const Footer = () => {
   const { t } = useLanguage();
@@ -81,6 +82,7 @@ const Footer = () => {
               </>,
             )}
           </p>
+          <FooterAddMap />
         </div>
       </div>
 
@@ -102,6 +104,7 @@ const Footer = () => {
           )}
         </span>
       </div>
+
     </footer>
   );
 };

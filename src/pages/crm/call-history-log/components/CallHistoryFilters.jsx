@@ -24,6 +24,7 @@ export default function CallHistoryFilters({
   evidenceOnly,
   onEvidenceOnlyToggle,
   onResetFilters,
+  rightAction = null,
 }) {
   const { t } = useLanguage();
 
@@ -120,6 +121,7 @@ export default function CallHistoryFilters({
           {t("Reset", "रीसेट")}
         </Button>
       )}
+      {rightAction && <div className="xs:ml-auto">{rightAction}</div>}
     </div>
   );
 }

@@ -24,6 +24,7 @@ import {
   Coffee,
   UserCheck,
   ListTodo,
+  BookOpen,
 } from "lucide-react";
 import { PORTAL_META } from "@/lib/biharData";
 import {
@@ -312,6 +313,13 @@ export const sidebarSections = [
         path: "/admin/master-data",
         icon: Building2,
         permissions: PERMISSIONS.MASTER_DATA,
+      },
+      {
+        label: "Knowledge Base",
+        labelHindi: "ज्ञानकोष",
+        path: "/admin/knowledge-base",
+        icon: BookOpen,
+        permissions: PERMISSIONS.KNOWLEDGE_BASE,
       },
     ],
   },

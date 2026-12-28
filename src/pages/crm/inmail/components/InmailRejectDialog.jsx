@@ -68,7 +68,7 @@ export default function InmailRejectDialog({
       <div className="space-y-3 text-xs">
         <p className="text-muted-foreground">
           {t(
-            "Specify the reason for rejecting this email. This will mark the inmail as rejected without raising a grievance.",
+            "Specify the reason for rejecting this email. This will mark the email as rejected without raising a grievance.",
             "इस ईमेल को अस्वीकार करने का कारण बताएं। यह ईमेल को बिना शिकायत दर्ज किए अस्वीकार चिह्नित करेगा।",
           )}
         </p>

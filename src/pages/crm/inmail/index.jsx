@@ -36,7 +36,7 @@ export default function Inmail() {
         label: t("Status", "स्थिति"),
         options: [
           { label: t("Pending", "लंबित"), value: "PENDING" },
-          { label: t("Converted", "शिकायत में परिवर्तित"), value: "CONVERTED" },
+          { label: t("Register", "शिकायत दर्ज"), value: "CONVERTED" },
           { label: t("Rejected", "अस्वीकृत"), value: "REJECTED" },
           { label: t("Closed", "बंद"), value: "CLOSED" },
         ],

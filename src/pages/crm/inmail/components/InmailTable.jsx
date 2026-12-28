@@ -131,7 +131,7 @@ export default function InmailTable({
               <div className="inline-flex flex-col items-center">
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                   <CheckCircle2 className="w-3 h-3" />
-                  {t("Converted", "शिकायत दर्ज")}
+                  {t("Register", "शिकायत दर्ज")}
                 </span>
                 {m.grievance && (
                   <Link to={`/crm/track-complaint?complaint=${m.grievance?.grievanceId}`}>

@@ -109,7 +109,7 @@ export default function InmailPreviewDialog({
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <div>
                   <p className="font-semibold text-emerald-600 dark:text-emerald-400">
-                    {t("Grievance Converted", "शिकायत में परिवर्तित")}
+                    {t("Grievance Registered", "शिकायत दर्ज")}
                   </p>
                   {grievanceId && (
                     <p className="text-[11px] text-muted-foreground mt-0.5">

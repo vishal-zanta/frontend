@@ -2,7 +2,10 @@ import React, { useState } from "react";
 import moment from "moment";
 import LoaderErrWrapper from "@/components/LoaderErrWrapper";
 import { getTrendProps, getEntityLabel } from "@/utils/helpers";
-import { useGetPerformanceDashboard } from "./operational-dashboard/hooks";
+import {
+  useGetPerformanceDashboard,
+  useGetPerformanceDashboardServices,
+} from "./operational-dashboard/hooks";
 import { useGetDistricts } from "./master-data/hooks";
 import {
   PERFORMANCE_DATA,
@@ -109,6 +112,19 @@ export default function PerformanceDashboard() {
     }),
     ...(filters?.role && { role: filters.role }),
     ...(filters?.user && { user: filters.user }),
+    // ...(selectedDistrict && { district: selectedDistrict }),
+  });
+
+  const { data: performanceServicesData } = useGetPerformanceDashboardServices({
+    filter: period !== "custom" ? period : undefined,
+    ...(dateRange?.from && {
+      fromDate: moment(dateRange.from).format("YYYY-MM-DD"),
+    }),
+    ...(dateRange?.to && {
+      toDate: moment(dateRange.to).format("YYYY-MM-DD"),
+    }),
+    ...(filters?.role && { role: filters.role }),
+    ...(filters?.user && { user: filters.user }),
     ...(selectedDistrict && { district: selectedDistrict }),
   });
 
@@ -132,13 +148,11 @@ export default function PerformanceDashboard() {
     period,
   );
 
-  const serviceWiseData = (charts.serviceWisePerformance || []).map((item) => ({
-    service: t(
-      item.serviceName || item.name || "-",
-      item.nameHindi || item.titleHindi || item.serviceName || item.name || "-",
-    ),
-    withinSLA: item.withinSla ?? 0,
-    beyondSLA: item.beyondSla ?? 0,
+  const serviceWiseData = (
+    performanceServicesData?.data?.data?.services || []
+  ).map((item) => ({
+    service: t(item.name || "-", item.titleHindi || item.name || "-"),
+    count: item.count ?? 0,
   }));
 
   const districtWiseData = (charts.districtWisePerformance || []).map(
@@ -290,16 +304,12 @@ export default function PerformanceDashboard() {
             xKey="service"
             bars={[
               {
-                key: "withinSLA",
-                label: t("Within SLA", "एसएलए के भीतर"),
-                color: "#22c55e",
-              },
-              {
-                key: "beyondSLA",
-                label: t("Beyond SLA", "एसएलए से बाहर"),
-                color: "#ef4444",
+                key: "count",
+                label: t("Complaints", "शिकायतें"),
+                color: "#3b82f6",
               },
             ]}
+            legend={false}
           />
         </ChartCard>
         <ChartCard

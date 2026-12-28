@@ -1,9 +1,10 @@
 import React, { useState, useMemo } from "react";
 import ExportButton from "@/components/ExportButton";
 import { SectionTitle } from "@/components/ChartCard";
+import TimeRangeFilter from "@/components/TimeRangeFilter";
 import { useLanguage } from "@/context/LanguageContext";
 import { useQuery } from "@tanstack/react-query";
-import { getCalls } from "@/api/calling.api";
+import { getCalls, getCallStats } from "@/api/calling.api";
 import usePagination from "@/hooks/usePagination";
 import Pagination from "@/components/Pagination";
 import LoaderErrWrapper from "@/components/LoaderErrWrapper";
@@ -17,29 +18,17 @@ import CallDetailDialog from "./components/CallDetailDialog";
 import MarkEvidenceDialog from "./components/MarkEvidenceDialog";
 import { maskPhoneNumber } from "@/utils/helpers";
 
-function calculateAvgDuration(docs = []) {
-  if (!docs || docs.length === 0) return "-";
-  let totalSec = 0;
-  let count = 0;
-  docs.forEach((c) => {
-    const durStr = c.duration || c.recordingDuration;
-    if (!durStr) return;
-    let sec = 0;
-    const mMatch = String(durStr).match(/(\d+)\s*m/i);
-    const sMatch = String(durStr).match(/(\d+)\s*s/i);
-    if (mMatch) sec += parseInt(mMatch[1], 10) * 60;
-    if (sMatch) sec += parseInt(sMatch[1], 10);
-    if (!mMatch && !sMatch && !isNaN(Number(durStr))) sec += Number(durStr);
-    if (sec > 0) {
-      totalSec += sec;
-      count++;
-    }
-  });
-  if (count === 0) return "-";
-  const avg = Math.round(totalSec / count);
-  const m = Math.floor(avg / 60);
-  const s = avg % 60;
-  return m > 0 ? `${m}m ${s}s` : `${s}s`;
+function formatAvgCallTime(seconds) {
+  if (seconds === null || seconds === undefined || Number.isNaN(Number(seconds))) {
+    return "-";
+  }
+  const totalSec = Math.max(0, Math.round(Number(seconds)));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  if (h > 0) return `${h}h ${m}m`;
+  if (m > 0) return `${m}m ${s}s`;
+  return `${s}s`;
 }
 
 export default function CallHistoryLog() {
@@ -52,6 +41,8 @@ export default function CallHistoryLog() {
   );
 
   // Filters state
+  const [period, setPeriod] = useState("weekly");
+  const [dateRange, setDateRange] = useState({});
   const [search, setSearch] = useState("");
   const [agentFilter, setAgentFilter] = useState("all");
   const [callTypeFilter, setCallTypeFilter] = useState("all");
@@ -61,6 +52,26 @@ export default function CallHistoryLog() {
   const [evidenceDialogCall, setEvidenceDialogCall] = useState(null);
   const [viewCall, setViewCall] = useState(null);
   const [taggedOverrides, setTaggedOverrides] = useState({});
+
+  const timeParams = useMemo(
+    () => ({
+      filter: period !== "custom" ? period : undefined,
+      ...(dateRange?.from && {
+        fromDate: moment(dateRange.from).format("YYYY-MM-DD"),
+      }),
+      ...(dateRange?.to && {
+        toDate: moment(dateRange.to).format("YYYY-MM-DD"),
+      }),
+    }),
+    [period, dateRange],
+  );
+
+  const { data: callStatsData } = useQuery({
+    queryKey: ["call-stats", timeParams],
+    queryFn: () => getCallStats(timeParams),
+  });
+
+  const callStats = callStatsData?.data?.data || {};
 
   // Fetch real calls from GET /calls
   const {
@@ -76,6 +87,7 @@ export default function CallHistoryLog() {
       statusFilter,
       callTypeFilter,
       evidenceOnly,
+      timeParams,
     ],
     queryFn: () =>
       getCalls({
@@ -85,6 +97,7 @@ export default function CallHistoryLog() {
         status: statusFilter !== "all" ? statusFilter : undefined,
         callType: callTypeFilter !== "all" ? callTypeFilter : undefined,
         evidenceTagged: evidenceOnly ? true : undefined,
+        ...timeParams,
       }),
   });
 
@@ -237,24 +250,6 @@ export default function CallHistoryLog() {
     setPage(1);
   };
 
-  const evidenceCount = useMemo(
-    () => calls.filter((c) => c.evidenceTagged).length,
-    [calls],
-  );
-
-  const missedCount = useMemo(
-    () =>
-      calls.filter(
-        (c) =>
-          c.status?.toLowerCase() === "missed" ||
-          c.status?.toLowerCase() === "failed" ||
-          c.disposition?.toLowerCase().includes("missed"),
-      ).length,
-    [calls],
-  );
-
-  const avgDuration = useMemo(() => calculateAvgDuration(calls), [calls]);
-
   const selectedExportData = useMemo(() => {
     return selected.length > 0
       ? filteredCalls.filter((c) => selected.includes(c.callId || c._id))
@@ -272,20 +267,36 @@ export default function CallHistoryLog() {
               "रिकॉर्डिंग प्लेबैक, मेटाडेटा, थोक निर्यात और साक्ष्य टैगिंग के साथ पूर्ण कॉल संग्रह।",
             )}
           />
-          <ExportButton
-            data={filteredCalls}
-            columns={exportColumns}
-            filename="call_history_log"
-            label={t("Export", "निर्यात")}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <TimeRangeFilter
+              period={period}
+              setPeriod={(next) => {
+                setPeriod(next);
+                setPage(1);
+              }}
+              dateRange={dateRange}
+              setDateRange={(next) => {
+                setDateRange(next);
+                setPage(1);
+              }}
+              boxClassName="flex-wrap sm:flex-nowrap"
+              optionsView={{
+                daily: true,
+                weekly: true,
+                monthly: true,
+                yearly: false,
+              }}
+            />
+           
+          </div>
         </div>
 
         {/* Real Stats */}
         <CallHistoryStats
-          totalCalls={totalDocs}
-          evidenceCount={evidenceCount}
-          missedCount={missedCount}
-          avgDuration={avgDuration}
+          totalCalls={callStats.totalCalls ?? 0}
+          evidenceCount={callStats.evidenceTags ?? 0}
+          missedCount={callStats.missedCalls ?? 0}
+          avgDuration={formatAvgCallTime(callStats.avgCallTimeSeconds)}
         />
 
         {/* Real Filters */}
@@ -317,6 +328,14 @@ export default function CallHistoryLog() {
             setPage(1);
           }}
           onResetFilters={handleResetFilters}
+          rightAction={
+            <ExportButton
+              data={filteredCalls}
+              columns={exportColumns}
+              filename="call_history_log"
+              label={t("Export", "निर्यात")}
+            />
+          }
         />
 
         {/* Call history table / cards wrapped with LoaderErrWrapper */}

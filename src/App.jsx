@@ -48,6 +48,8 @@ import ChatHistory from "./pages/admin/chat-history";
 import ManageOfficers from "./pages/admin/ManageOfficers";
 import ManageAgents from "./pages/admin/ManageAgents";
 import AdminSettings from "./pages/admin/settings";
+import KnowledgeBase from "./pages/admin/knowledge-base";
+
 
 import OfficerSettings from "./pages/officer/OfficerSettings";
 import CRMSettings from "./pages/crm/CRMSettings";
@@ -410,6 +412,17 @@ const router = createBrowserRouter([
                     rolePermission={{ include: [...ADMIN_ROLES] }}
                   >
                     <ChatHistory />
+                  </PermissionChecker>
+                ),
+              },
+               {
+                path: "knowledge-base",
+                element: (
+                  <PermissionChecker
+                    permission={PERMISSIONS.KNOWLEDGE_BASE}
+                    // rolePermission={{ include: [...ADMIN_ROLES] }}
+                  >
+                    <KnowledgeBase />
                   </PermissionChecker>
                 ),
               },

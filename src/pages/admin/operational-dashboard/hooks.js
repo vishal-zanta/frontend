@@ -7,6 +7,7 @@ import {
   getCitizenInteraction,
   getSlaPerformance,
   getPerformanceDashboard,
+  getPerformanceDashboardServices,
 } from "./api";
 import { QUERY_KEYS } from "@/utils/constants";
 
@@ -63,6 +64,17 @@ export const useGetPerformanceDashboard = (params = {}, options = {}) => {
   return useQuery({
     queryKey: ["performance-dashboard", params],
     queryFn: () => getPerformanceDashboard(params),
+    ...options,
+  });
+};
+
+export const useGetPerformanceDashboardServices = (
+  params = {},
+  options = {},
+) => {
+  return useQuery({
+    queryKey: ["performance-dashboard-services", params],
+    queryFn: () => getPerformanceDashboardServices(params),
     ...options,
   });
 };

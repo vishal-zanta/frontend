@@ -92,7 +92,7 @@ export const STATUS_ACTIONS = [
     roleHidden: null,
     roleAllowed: CCE_ROLES,
     // requireFieldVisit: true,
-    requireFeedback : true,
+    requireFeedback: true,
   },
   {
     label: "Closed",
@@ -132,7 +132,7 @@ export const STATUS_ACTIONS = [
     isRemark: true,
     disabled: ["REOPENED", "OPEN", "ESCALATED", "IN_PROGRESS"],
     roleAllowed: CCE_ROLES,
-    requireFeedback : true,
+    requireFeedback: true,
   },
   {
     label: "Open",
@@ -201,9 +201,9 @@ export const FIELD_VISIT_STATUS = [
 
 ];
 
-export const getFieldVisitBadgeLabel = (status)=> {
-  if(!status) return null;
-  return FIELD_VISIT_STATUS.find(s=> s.value.toLowerCase() === status.toLowerCase())?.label || status;
+export const getFieldVisitBadgeLabel = (status) => {
+  if (!status) return null;
+  return FIELD_VISIT_STATUS.find(s => s.value.toLowerCase() === status.toLowerCase())?.label || status;
 }
 
 export const getFieldVisitStatusClass = (status) => {
@@ -216,7 +216,7 @@ export const getFieldVisitStatusClass = (status) => {
     return "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20";
   if (normStatus === "CANCELLED")
     return "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20";
-  if(normStatus === "NOT_APPLICABLE")
+  if (normStatus === "NOT_APPLICABLE")
     return "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20";
   return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20";
 };
@@ -370,7 +370,8 @@ export const apiPermissionOptions = [
   { label: "Call statistics", value: "CALL_STATS" },
   { label: "Department Management", value: "DEPARTMENT_MANAGEMENT" },
   { label: "File Size Management", value: "FILE_MANAGEMENT" },
-  { label : "Track Agent", value : "TRACK_AGENT"},
+  { label: "Track Agent", value: "TRACK_AGENT" },
+  { label: "Knowledge Base", value: "KNOWLEDGE_BASE" }
   // {label : "Skill Management",value : "SKILL_SET_MANAGEMENT"}
 ];
 
@@ -448,5 +449,6 @@ export const PERMISSIONS = {
   DEPARTMENT_MANAGEMENT: ["DEPARTMENT_MANAGEMENT"],
   FILE_MANAGEMENT: ["FILE_MANAGEMENT"],
   TRACK_AGENT: ["TRACK_AGENT"],
+  KNOWLEDGE_BASE: ["KNOWLEDGE_BASE"]
   // SKILL_SET_MANAGEMENT: ["SKILL_SET_MANAGEMENT"]
 };

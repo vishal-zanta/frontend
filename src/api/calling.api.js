@@ -63,3 +63,7 @@ export const postAgentReady = async () => {
 export const patchCallEvidence = async (id, data) => {
   return instance.patch(`/calls/${id}/evidence`, data);
 };
+
+export const getCallStats = async (params = {}) => {
+  return instance.get("/calls/stats", { params });
+};

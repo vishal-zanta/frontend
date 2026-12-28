@@ -27,7 +27,7 @@ const RoleSelect = ({ handleSetRole }) => {
   };
 
   return (
-    <HomeLayout>
+    <HomeLayout isLightOnly>
       <AuthLayout
         title={t("Select Designation", "पदनाम चुनें")}
         subtitle={
@@ -41,6 +41,7 @@ const RoleSelect = ({ handleSetRole }) => {
                 "जारी रखने के लिए अपना पदनाम चुनें",
               )
         }
+        isLightOnly
       >
         <div className="space-y-4">
           {/* User Info Header */}

@@ -34,3 +34,11 @@ export const getPerformanceDashboard = (params) => {
   });
 };
 
+export const getPerformanceDashboardServices = (params) => {
+  return instance.get("/operational-dashboard/service-wise-count", {
+    params,
+  });
+};
+
+
+
