@@ -265,19 +265,24 @@ export default function PerformanceDashboard() {
             "सेवा श्रेणी द्वारा एसएलए अनुपालन",
           )}
           actions={
-            <select
-              value={selectedDistrict}
-              onChange={(e) => setSelectedDistrict(e.target.value)}
-              aria-label={t("Select District", "जिला चुनें")}
-              className="h-8 px-2.5 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
-            >
-              <option value="">{t("All", "सभी")}</option>
-              {districtsList.map((d) => (
-                <option key={d._id} value={d._id}>
-                  {getEntityLabel(d, t)}
-                </option>
-              ))}
-            </select>
+            <div className="flex flex-col  gap-1">
+              <span className="text-xs font-medium text-muted-foreground">
+                {t("District", "जिला")}:
+              </span>
+              <select
+                value={selectedDistrict}
+                onChange={(e) => setSelectedDistrict(e.target.value)}
+                aria-label={t("Select District", "जिला चुनें")}
+                className="h-8 px-2.5 text-xs rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+              >
+                <option value="">{t("All", "सभी")}</option>
+                {districtsList.map((d) => (
+                  <option key={d._id} value={d._id}>
+                    {getEntityLabel(d, t)}
+                  </option>
+                ))}
+              </select>
+            </div>
           }
         >
           <BarChartCard
