@@ -10,6 +10,7 @@ import { useLanguage } from "@/context/LanguageContext";
 export const HELPDESK_AGENTS = [
   {
     name: "Priya Sharma",
+    nameHindi: "प्रिया शर्मा",
     id: "cce-001",
     status: "On Call",
     calls: 42,
@@ -20,6 +21,7 @@ export const HELPDESK_AGENTS = [
   },
   {
     name: "Amit Verma",
+    nameHindi: "अमित वर्मा",
     id: "cce-002",
     status: "Available",
     calls: 38,
@@ -30,6 +32,7 @@ export const HELPDESK_AGENTS = [
   },
   {
     name: "Neha Singh",
+    nameHindi: "नेहा सिंह",
     id: "cce-003",
     status: "On Call",
     calls: 35,
@@ -40,6 +43,7 @@ export const HELPDESK_AGENTS = [
   },
   {
     name: "Rohit Kumar",
+    nameHindi: "रोहित कुमार",
     id: "cce-004",
     status: "Break",
     calls: 28,
@@ -50,6 +54,7 @@ export const HELPDESK_AGENTS = [
   },
   {
     name: "Sneha Gupta",
+    nameHindi: "स्नेहा गुप्ता",
     id: "cce-005",
     status: "Available",
     calls: 12,
@@ -60,6 +65,7 @@ export const HELPDESK_AGENTS = [
   },
   {
     name: "Manish Tiwari",
+    nameHindi: "मनीष तिवारी",
     id: "cce-006",
     status: "Offline",
     calls: 0,
@@ -70,6 +76,7 @@ export const HELPDESK_AGENTS = [
   },
   {
     name: "Kavita Kumari",
+    nameHindi: "कविता कुमारी",
     id: "cce-007",
     status: "On Call",
     calls: 31,
@@ -80,6 +87,7 @@ export const HELPDESK_AGENTS = [
   },
   {
     name: "Deepak Yadav",
+    nameHindi: "दीपक यादव",
     id: "cce-008",
     status: "Available",
     calls: 26,
@@ -90,6 +98,7 @@ export const HELPDESK_AGENTS = [
   },
   {
     name: "Anita Singh",
+    nameHindi: "अनीता सिंह",
     id: "cce-009",
     status: "On Call",
     calls: 29,
@@ -100,6 +109,7 @@ export const HELPDESK_AGENTS = [
   },
   {
     name: "Vikash Prasad",
+    nameHindi : "विकाश प्रसाद",
     id: "cce-010",
     status: "Available",
     calls: 22,
@@ -208,7 +218,7 @@ export default function HelpdeskAgentStatusBoard({ agents = HELPDESK_AGENTS }) {
                     className="px-4 py-2.5 font-medium text-primary hover:underline cursor-pointer"
                     onClick={() => setSelectedAgent(a)}
                   >
-                    {a.name}
+                    {t(a.name, a.nameHindi || a.name)}
                   </td>
                   <td className="px-4 py-2.5">
                     <OfficerId id={a.id} />

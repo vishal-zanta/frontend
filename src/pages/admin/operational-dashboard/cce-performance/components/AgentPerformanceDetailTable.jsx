@@ -6,6 +6,19 @@ import SearchDebounced from "@/components/debounced/SearchDebounced";
 import AgentCallingMetricsDialogBody from "./AgentCallingMetricsDialogBody";
 import { useLanguage } from "@/context/LanguageContext";
 
+const AGENT_NAME_HINDI = {
+  "Priya Sharma": "प्रिया शर्मा",
+  "Amit Verma": "अमित वर्मा",
+  "Neha Singh": "नेहा सिंह",
+  "Rohit Kumar": "रोहित कुमार",
+  "Sneha Gupta": "स्नेहा गुप्ता",
+  "Manish Tiwari": "मनीष तिवारी",
+  "Kavita Kumari": "कविता कुमारी",
+  "Deepak Yadav": "दीपक यादव",
+  "Anita Singh": "अनीता सिंह",
+  "Vikash Prasad": "विकाश प्रसाद",
+};
+
 const agentExportColumns = [
   { key: "agent", label: "Agent" },
   { key: "calls", label: "Calls" },
@@ -76,7 +89,11 @@ export default function AgentPerformanceDetailTable({ data = [] }) {
                     className="px-4 py-2.5 font-medium text-primary hover:underline cursor-pointer"
                     onClick={() => setSelectedAgent(a)}
                   >
-                    {a.agent || a.name}
+                    {(() => {
+                      const en = a.agent || a.name || "";
+                      const hi = a.agentHindi || a.nameHindi || AGENT_NAME_HINDI[en] || en;
+                      return t(en, hi);
+                    })()}
                   </td>
                   <td className="px-4 py-2.5">{a.calls}</td>
                   <td className="px-4 py-2.5 text-emerald-600">{a.resolved}</td>
@@ -99,7 +116,13 @@ export default function AgentPerformanceDetailTable({ data = [] }) {
                             : "bg-muted/50 text-muted-foreground"
                       }`}
                     >
-                      {a.status}
+                      {a.status === "Online"
+                        ? t("Online", "ऑनलाइन")
+                        : a.status === "On Break"
+                          ? t("On Break", "ब्रेक पर")
+                          : a.status === "Offline"
+                            ? t("Offline", "ऑफलाइन")
+                            : a.status}
                     </Badge>
                   </td>
                 </tr>

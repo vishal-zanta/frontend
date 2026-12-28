@@ -1575,6 +1575,7 @@ export const CALL_TRACKER = [
 export const AGENT_PERFORMANCE = [
   {
     agent: "Priya Sharma",
+    agentHindi: "प्रिया शर्मा",
     calls: 412,
     resolved: 389,
     avgTalkTime: "4m 12s",
@@ -1584,6 +1585,7 @@ export const AGENT_PERFORMANCE = [
   },
   {
     agent: "Amit Verma",
+    agentHindi: "अमित वर्मा",
     calls: 388,
     resolved: 356,
     avgTalkTime: "3m 55s",
@@ -1593,6 +1595,7 @@ export const AGENT_PERFORMANCE = [
   },
   {
     agent: "Neha Singh",
+    agentHindi: "नेहा सिंह",
     calls: 356,
     resolved: 330,
     avgTalkTime: "4m 28s",
@@ -1602,6 +1605,7 @@ export const AGENT_PERFORMANCE = [
   },
   {
     agent: "Rohit Kumar",
+    agentHindi: "रोहित कुमार",
     calls: 334,
     resolved: 305,
     avgTalkTime: "5m 02s",
@@ -1611,6 +1615,7 @@ export const AGENT_PERFORMANCE = [
   },
   {
     agent: "Sneha Gupta",
+    agentHindi: "स्नेहा गुप्ता",
     calls: 312,
     resolved: 288,
     avgTalkTime: "4m 15s",
@@ -1620,6 +1625,7 @@ export const AGENT_PERFORMANCE = [
   },
   {
     agent: "Manish Tiwari",
+    agentHindi: "मनीष तिवारी",
     calls: 298,
     resolved: 271,
     avgTalkTime: "4m 48s",
