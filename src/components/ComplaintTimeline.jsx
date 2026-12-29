@@ -96,8 +96,12 @@ export default function ComplaintTimeline({ events, t }) {
         const hi = `शिकायत ${statusItem.badgeLabelHindi || statusItem.labelHindi || statusItem.badgeLabel || statusItem.label}`;
         return translate ? translate(en, hi) : en;
       }
-      if (statusKey === "ESCALATED") {
+      else if (statusKey === "ESCALATED") {
         return translate ? translate("Complaint Escalated", "शिकायत अग्रसारित") : "Complaint Escalated";
+      }
+       else{
+         return translate ? translate(statusKey, statusKey) : statusKey;
+      
       }
     }
 
