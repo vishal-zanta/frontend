@@ -106,7 +106,7 @@ export default function KnowledgeBasePanel({ onClose }) {
           </Button>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-600">
+        {/* <div className="flex items-center justify-between text-xs text-slate-600">
           <span className="font-medium">
             {t("Max Passages", "अधिकतम अंश")}
           </span>
@@ -140,7 +140,7 @@ export default function KnowledgeBasePanel({ onClose }) {
               <Plus className="w-3.5 h-3.5" />
             </button>
           </div>
-        </div>
+        </div> */}
       </form>
 
       {/* Body */}
@@ -168,7 +168,7 @@ export default function KnowledgeBasePanel({ onClose }) {
               </div>
             )}
 
-            {passages.length > 0 && (
+            {/* {passages.length > 0 && (
               <div className="space-y-2">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 px-0.5">
                   {t("Passages", "संबंधित अंश")} ({passages.length})
@@ -194,9 +194,9 @@ export default function KnowledgeBasePanel({ onClose }) {
                   </div>
                 ))}
               </div>
-            )}
+            )} */}
 
-            {!answer && passages.length === 0 && (
+            {!answer && (
               <div className="py-12 text-center text-xs text-slate-500">
                 {t("No results found.", "कोई परिणाम नहीं मिला।")}
               </div>

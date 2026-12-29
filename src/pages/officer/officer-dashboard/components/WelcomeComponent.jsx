@@ -16,7 +16,7 @@ export default function WelcomeComponent({ analyticsData, profileId }) {
     profileId === "suda" || profileId === "division" || profileId === "zone";
 
   const displayName = profile?.name || "-";
-  const displayRole = profile?.role?.designationEnglish || profile?.role?.name || "-";
+  const displayRole = t(profile?.role?.designationEnglish, profile?.role?.designationHindi);
   const districtName = getEntityLabel(profile?.district, t);
 
   const subtitle = isStateLevel ? (
