@@ -6,6 +6,7 @@ import {
   getKnowledgeDocuments,
   uploadKnowledgeDocument,
   deleteKnowledgeDocument,
+  searchKnowledgeDocument,
 } from "./api";
 import { getSuccessToast, getErrorToast } from "@/utils/helpers";
 
@@ -70,6 +71,19 @@ export const useDeleteKnowledgeDocument = (options = {}) => {
         res?.data?.message || "Document deleted successfully",
       );
       queryClient.invalidateQueries({ queryKey: [KNOWLEDGE_BASE_QUERY_KEY] });
+      options?.onSuccess?.(res, variables, context);
+    },
+    onError: (err, variables, context) => {
+      getErrorToast(err);
+      options?.onError?.(err, variables, context);
+    },
+  });
+};
+
+export const useSearchKnowledgeDocument = (options = {}) => {
+  return useMutation({
+    mutationFn: searchKnowledgeDocument,
+    onSuccess: (res, variables, context) => {
       options?.onSuccess?.(res, variables, context);
     },
     onError: (err, variables, context) => {

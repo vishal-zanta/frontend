@@ -23,3 +23,7 @@ export const uploadKnowledgeDocument = (data) => {
 export const deleteKnowledgeDocument = (documentId) => {
   return instance.delete(`/support-chat/admin/knowledge/documents/${documentId}`);
 };
+export const searchKnowledgeDocument = (payload) => {
+  return instance.post("/support-chat/admin/knowledge/search", payload);
+};
+
