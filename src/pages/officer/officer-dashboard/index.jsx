@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import moment from "moment";
 import { Link } from "react-router-dom";
-import { Navigation } from "lucide-react";
+import { Navigation, FileSpreadsheet } from "lucide-react";
 import PortalLayout from "@/components/PortalLayout";
 import { OfficerId } from "@/components/ComplaintDetailDialog";
 import { Button } from "@/components/ui/button";
@@ -17,12 +18,14 @@ import { useGetDashboardData } from "./query";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import { getEntityLabel } from "@/utils/helpers";
+import { downloadFieldVisitsExcel } from "./helpers";
 import TimeRangeFilter from "@/components/TimeRangeFilter";
 
 export default function OfficerDashboard() {
   const { t } = useLanguage();
   const { profile } = useAuth();
   const [period, setPeriod] = useState("weekly");
+  const [dateRange, setDateRange] = useState({});
 
   const assignedServices =
     profile?.officerTagging?.services || profile?.services || [];
@@ -31,7 +34,15 @@ export default function OfficerDashboard() {
     data: analyticsData,
     isLoading: statsLoading,
     error: statsError,
-  } = useGetDashboardData({ filter: period });
+  } = useGetDashboardData({
+    filter: period !== "custom" ? period : undefined,
+    ...(dateRange?.from && {
+      fromDate: moment(dateRange.from).format("YYYY-MM-DD"),
+    }),
+    ...(dateRange?.to && {
+      toDate: moment(dateRange.to).format("YYYY-MM-DD"),
+    }),
+  });
 
   const {
     page: visitPage,
@@ -46,6 +57,13 @@ export default function OfficerDashboard() {
   } = useGetFieldVisits({
     page: visitPage,
     limit: visitLimit,
+    filter: period !== "custom" ? period : undefined,
+    ...(dateRange?.from && {
+      fromDate: moment(dateRange.from).format("YYYY-MM-DD"),
+    }),
+    ...(dateRange?.to && {
+      toDate: moment(dateRange.to).format("YYYY-MM-DD"),
+    }),
   });
 
   const fieldVisits = visitsApiData?.data?.data?.docs || [];
@@ -60,6 +78,8 @@ export default function OfficerDashboard() {
         <TimeRangeFilter
           period={period}
           setPeriod={setPeriod}
+          dateRange={dateRange}
+          setDateRange={setDateRange}
           optionsView={{
             daily: false,
             monthly: true,
@@ -121,7 +141,7 @@ export default function OfficerDashboard() {
       </div>
 
       {/* Assigned Complaints Table */}
-      <AssignedComplaintsTable />
+      <AssignedComplaintsTable period={period} dateRange={dateRange} />
 
       {/* Field Visits Table */}
       <div className="bg-card rounded-xl border border-border">
@@ -130,11 +150,24 @@ export default function OfficerDashboard() {
             <Navigation className="w-3.5 h-3.5 lg:w-4 lg:h-4" />{" "}
             {t("Field Visits", "फील्ड विजिट")}
           </h3>
-          <Link to="/officer/field-visits">
-            <Button variant="outline" size="sm" className="text-xs h-7 lg:h-9">
-              {t("View All", "सभी देखें")}
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => downloadFieldVisitsExcel(fieldVisits, t)}
+              disabled={fieldVisits.length === 0}
+              title={t("Download Excel", "एक्सेल डाउनलोड करें")}
+              className="hover:bg-emerald-500/10 border-border hover:border-emerald-500/30 hover:text-emerald-600 transition-colors cursor-pointer  h-7 lg:h-9"
+            >
+              <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
             </Button>
-          </Link>
+            <Link to="/officer/field-visits">
+              <Button variant="outline" size="sm" className="text-xs h-7 lg:h-9">
+                {t("View All", "सभी देखें")}
+              </Button>
+            </Link>
+          </div>
         </div>
         <LoaderErrWrapper isLoading={visitsLoading} error={visitsError}>
           <FieldVisitTable filtered={fieldVisits} isHideAction={true} />

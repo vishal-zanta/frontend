@@ -126,9 +126,10 @@ const Notifications = ({ title = "Notifications" }) => {
   const notificationList =
     data?.pages?.flatMap((res) => res?.data?.data?.docs ?? []) ?? [];
   const totalCount = data?.pages?.[0]?.data?.data?.pagination?.total ?? 0;
-  const hasUnread =
-    ((latestDataApi?.data?.data?.unreadCount ?? 0) ||
-      (data?.pages?.[0]?.data?.data?.unreadCount ?? 0)) > 0;
+  const unreadCount =
+    (latestDataApi?.data?.data?.unreadCount ?? 0) ||
+    (data?.pages?.[0]?.data?.data?.unreadCount ?? 0);
+  const hasUnread = unreadCount > 0;
 
   // Close panel on outside click
   useEffect(() => {
@@ -233,7 +234,9 @@ const Notifications = ({ title = "Notifications" }) => {
       >
         <Bell className="" />
         {hasUnread && (
-          <span className="absolute top-0.5 right-0.5    w-1 h-1 sm:w-1 sm:h-1 lg:w-2 lg:h-2 bg-red-500 rounded-full" />
+          <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 bg-red-500 text-white text-[10px] font-bold leading-none rounded-full flex items-center justify-center">
+            {unreadCount > 99 ? "99+" : unreadCount}
+          </span>
         )}
       </button>
 

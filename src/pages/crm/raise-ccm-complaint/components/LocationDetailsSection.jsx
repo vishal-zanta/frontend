@@ -96,7 +96,7 @@ export default function LocationDetailsSection({ t }) {
             onChange={(e) => handleAddressEqualChange(e.target.checked)}
             className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
           />
-          <span>{t("Same as Permanent Address", "स्थायी पते के समान")}</span>
+          <span>{t("Same as Permanent Address", "स्थाई पता के समान")}</span>
         </label>
       }
     >

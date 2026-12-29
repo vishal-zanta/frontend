@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import moment from "moment";
 import { Link } from "react-router-dom";
-import { MapPin, Clock } from "lucide-react";
+import { MapPin, Clock, FileSpreadsheet } from "lucide-react";
 import { ComplaintId } from "@/components/ComplaintDetailDialog";
 import { StatusBadge, PriorityBadge } from "@/components/Badges";
 import { Button } from "@/components/ui/button";
@@ -11,8 +12,12 @@ import Pagination from "@/components/Pagination";
 import SearchDebounced from "@/components/debounced/SearchDebounced";
 import { useLanguage } from "@/context/LanguageContext";
 import { getEntityLabel } from "@/utils/helpers";
+import { downloadAssignedComplaintsExcel } from "../helpers";
 
-export default function AssignedComplaintsTable() {
+export default function AssignedComplaintsTable({
+  period = null,
+  dateRange = {},
+}) {
   const { t } = useLanguage();
   const pageProps = usePagination();
   const [search, setSearch] = useState("");
@@ -20,6 +25,13 @@ export default function AssignedComplaintsTable() {
     search,
     page: pageProps.page,
     limit: pageProps.limit,
+    ...(period && period !== "custom" && { filter: period }),
+    ...(dateRange?.from && {
+      fromDate: moment(dateRange.from).format("YYYY-MM-DD"),
+    }),
+    ...(dateRange?.to && {
+      toDate: moment(dateRange.to).format("YYYY-MM-DD"),
+    }),
   });
   const complaints = data?.data?.docs || [];
   const totalPages = data?.data?.pagination?.totalPages ?? 1;
@@ -39,6 +51,17 @@ export default function AssignedComplaintsTable() {
               placeholder={t("Search by id ...", "आईडी द्वारा खोजें ...")}
             />
           </div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => downloadAssignedComplaintsExcel(displayData, t)}
+            disabled={displayData.length === 0}
+            title={t("Download Excel", "एक्सेल डाउनलोड करें")}
+            className="hover:bg-emerald-500/10 border-border hover:border-emerald-500/30  h-7 lg:h-9 hover:text-emerald-600 transition-colors cursor-pointer"
+          >
+            <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
+          </Button>
           <Link to="/officer/complaints">
             <Button variant="outline" size="sm" className="text-xs h-7 lg:h-9">
               {t("View All", "सभी देखें")}

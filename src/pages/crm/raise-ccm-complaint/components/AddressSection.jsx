@@ -118,10 +118,7 @@ export const PermanentAddress = ({ t }) => {
                   "Municipal Corporation / Council / Nagar Panchayat",
                   "नगर निगम / नगर परिषद / नगर पंचायत",
                 )}
-                placeholder={t(
-                  "Select Municipal Body",
-                  "नगर निकाय चुनें",
-                )}
+                placeholder={t("Select Municipal Body", "नगर निकाय चुनें")}
                 options={urbanPanchayatOptions}
                 isLoading={isUrbanPanchayatsLoading}
                 disabled={!selectedDistrictId || isUrbanPanchayatsLoading}
@@ -194,11 +191,7 @@ export const PermanentAddress = ({ t }) => {
   );
 };
 
-export const CorrespondenceAddress = ({
-  t,
-  action,
-  disabled,
-}) => {
+export const CorrespondenceAddress = ({ t, action, disabled }) => {
   const { lang } = useLanguage();
   const { watch, setValue, control } = useFormContext();
   const prefix = "address";
@@ -315,187 +308,182 @@ export const CorrespondenceAddress = ({
       title={t("Correspondence Address", "पत्राचार का पता")}
       action={action}
     >
-     {!disabled ?  <div
-        className={cn(
-          "space-y-4 transition-all duration-200",
-          disabled && "pointer-events-none opacity-60 select-none",
-        )}
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RhfSelect
-            name={`${prefix}.state`}
-            label={t("State", "राज्य")}
-            placeholder={t("Select State", "राज्य चुनें")}
-            options={stateOptions}
-            required
-          />
-
-          {!isBihar && (
+      {!disabled ? (
+        <div
+          className={cn(
+            "space-y-4 transition-all duration-200",
+            disabled && "pointer-events-none opacity-60 select-none",
+          )}
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <RhfSelect
-              name={`${prefix}.city`}
-              label={t("City", "शहर")}
-              placeholder={t("Select City", "शहर चुनें")}
-              options={cityOptions}
-              disabled={!selectedState}
-              required={!isBihar}
+              name={`${prefix}.state`}
+              label={t("State", "राज्य")}
+              placeholder={t("Select State", "राज्य चुनें")}
+              options={stateOptions}
+              required
+            />
+
+            {!isBihar && (
+              <RhfSelect
+                name={`${prefix}.city`}
+                label={t("City", "शहर")}
+                placeholder={t("Select City", "शहर चुनें")}
+                options={cityOptions}
+                disabled={!selectedState}
+                required={!isBihar}
+              />
+            )}
+          </div>
+
+          {isBihar && (
+            <RhfBadgeSelect
+              name={`${prefix}.isUrban`}
+              label={t("Area Type", "क्षेत्र का प्रकार")}
+              options={[
+                { label: t("Rural", "ग्रामीण"), value: false },
+                { label: t("Urban", "शहरी"), value: true },
+              ]}
             />
           )}
-        </div>
 
-        {isBihar && (
-          <RhfBadgeSelect
-            name={`${prefix}.isUrban`}
-            label={t("Area Type", "क्षेत्र का प्रकार")}
-            options={[
-              { label: t("Rural", "ग्रामीण"), value: false },
-              { label: t("Urban", "शहरी"), value: true },
-            ]}
-          />
-        )}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RhfInput
-            name={`${prefix}.addressLine`}
-            label={t("Address Line", "पता विवरण")}
-            placeholder={t(
-              "House no., Street, Area",
-              "मकान संख्या, सड़क, क्षेत्र",
-            )}
-            required
-            maxLength={50}
-            className="md:col-span-2"
-          />
-
-          {isBihar ? (
-            <>
-              <RhfSelect
-                name={`${prefix}.district`}
-                label={t("District", "ज़िला")}
-                placeholder={t("Select District", "जिला चुनें")}
-                options={districtOptions}
-                isLoading={isDistrictsLoading}
-                disabled={isDistrictsLoading}
-                required
-              />
-
-              <RhfSelect
-                name={`${prefix}.block`}
-                label={t("Block / Subdivision", "प्रखंड / अनुमंडल")}
-                placeholder={t(
-                  "Select Block / Subdivision",
-                  "प्रखंड / अनुमंडल चुनें",
-                )}
-                options={blockOptions}
-                disabled={!selectedDistrictId || isBlocksLoading}
-                isLoading={isBlocksLoading}
-                required
-              />
-
-              {isUrban ? (
-                <>
-                  <RhfSelect
-                    name={`${prefix}.urbanPanchayat`}
-                    label={t(
-                      "Municipal Corporation / Council / Nagar Panchayat",
-                      "नगर निगम / नगर परिषद / नगर पंचायत",
-                    )}
-                    placeholder={t(
-                      "Select Municipal Body",
-                      "नगर निकाय चुनें",
-                    )}
-                    options={urbanPanchayatOptions}
-                    isLoading={isUrbanPanchayatsLoading}
-                    disabled={
-                      !selectedDistrictId || isUrbanPanchayatsLoading
-                    }
-                    required
-                  />
-
-                  <RhfSelect
-                    name={`${prefix}.ward`}
-                    label={t("Ward", "वार्ड")}
-                    placeholder={t("Select Ward", "वार्ड चुनें")}
-                    options={wardOptions}
-                    isLoading={isWardsLoading}
-                    disabled={
-                      !selectedUrbanPanchayatId || isWardsLoading
-                    }
-                    required
-                  />
-                </>
-              ) : (
-                <>
-                  <RhfSelect
-                    name={`${prefix}.panchayat`}
-                    label={t("Panchayat", "पंचायत")}
-                    placeholder={t(
-                      "Select Panchayat name",
-                      "पंचायत का नाम",
-                    )}
-                    options={panchayatOptions}
-                    disabled={!selectedBlockId || isPanchayatsLoading}
-                    isLoading={isPanchayatsLoading}
-                    required
-                  />
-
-                  <RhfSelect
-                    name={`${prefix}.village`}
-                    label={t("Village", "गाँव")}
-                    placeholder={t(
-                      "Select Village name",
-                      "गाँव का नाम चुनें",
-                    )}
-                    options={villageOptions}
-                    isLoading={isVillagesLoading}
-                    disabled={!selectedPanchayatId || isVillagesLoading}
-                    required
-                  />
-                </>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <RhfInput
+              name={`${prefix}.addressLine`}
+              label={t("Address Line", "पता विवरण")}
+              placeholder={t(
+                "House no., Street, Area",
+                "मकान संख्या, सड़क, क्षेत्र",
               )}
+              required
+              maxLength={50}
+              className="md:col-span-2"
+            />
 
-              <RhfSelect
-                name={`${prefix}.thana`}
-                label={t("Thana", "थाना")}
-                placeholder={t("Select Thana", "थाना चुनें")}
-                options={thanaOptions}
-                isLoading={isThanasLoading}
-                disabled={!selectedDistrictId || isThanasLoading}
-                required
-              />
+            {isBihar ? (
+              <>
+                <RhfSelect
+                  name={`${prefix}.district`}
+                  label={t("District", "ज़िला")}
+                  placeholder={t("Select District", "जिला चुनें")}
+                  options={districtOptions}
+                  isLoading={isDistrictsLoading}
+                  disabled={isDistrictsLoading}
+                  required
+                />
 
-              <RhfInput
-                name={`${prefix}.landmark`}
-                label={t("Landmark", "लैंडमार्क")}
-                placeholder={t("Enter Landmark", "लैंडमार्क दर्ज करें")}
-                maxLength={50}
-              />
-            </>
-          ) : (
-            <>
-              <RhfInput
-                name={`${prefix}.addressLine2`}
-                label={t("Address Line 2", "पता विवरण 2")}
-                placeholder={t(
-                  "Apartment, suite, landmark",
-                  "अपार्टमेंट, सुइट, लैंडमार्क",
+                <RhfSelect
+                  name={`${prefix}.block`}
+                  label={t("Block / Subdivision", "प्रखंड / अनुमंडल")}
+                  placeholder={t(
+                    "Select Block / Subdivision",
+                    "प्रखंड / अनुमंडल चुनें",
+                  )}
+                  options={blockOptions}
+                  disabled={!selectedDistrictId || isBlocksLoading}
+                  isLoading={isBlocksLoading}
+                  required
+                />
+
+                {isUrban ? (
+                  <>
+                    <RhfSelect
+                      name={`${prefix}.urbanPanchayat`}
+                      label={t(
+                        "Municipal Corporation / Council / Nagar Panchayat",
+                        "नगर निगम / नगर परिषद / नगर पंचायत",
+                      )}
+                      placeholder={t(
+                        "Select Municipal Body",
+                        "नगर निकाय चुनें",
+                      )}
+                      options={urbanPanchayatOptions}
+                      isLoading={isUrbanPanchayatsLoading}
+                      disabled={!selectedDistrictId || isUrbanPanchayatsLoading}
+                      required
+                    />
+
+                    <RhfSelect
+                      name={`${prefix}.ward`}
+                      label={t("Ward", "वार्ड")}
+                      placeholder={t("Select Ward", "वार्ड चुनें")}
+                      options={wardOptions}
+                      isLoading={isWardsLoading}
+                      disabled={!selectedUrbanPanchayatId || isWardsLoading}
+                      required
+                    />
+                  </>
+                ) : (
+                  <>
+                    <RhfSelect
+                      name={`${prefix}.panchayat`}
+                      label={t("Panchayat", "पंचायत")}
+                      placeholder={t("Select Panchayat name", "पंचायत का नाम")}
+                      options={panchayatOptions}
+                      disabled={!selectedBlockId || isPanchayatsLoading}
+                      isLoading={isPanchayatsLoading}
+                      required
+                    />
+
+                    <RhfSelect
+                      name={`${prefix}.village`}
+                      label={t("Village", "गाँव")}
+                      placeholder={t(
+                        "Select Village name",
+                        "गाँव का नाम चुनें",
+                      )}
+                      options={villageOptions}
+                      isLoading={isVillagesLoading}
+                      disabled={!selectedPanchayatId || isVillagesLoading}
+                      required
+                    />
+                  </>
                 )}
-                maxLength={50}
-                className="md:col-span-2"
-              />
-            </>
-          )}
 
-          <RhfInput
-            name={`${prefix}.pincode`}
-            label={t("Pin Code", "पिन कोड")}
-            placeholder="800001"
-            inputClassName="tracking-widest"
-            isNumsOnly
-            required
-            maxLength={6}
-          />
+                <RhfSelect
+                  name={`${prefix}.thana`}
+                  label={t("Thana", "थाना")}
+                  placeholder={t("Select Thana", "थाना चुनें")}
+                  options={thanaOptions}
+                  isLoading={isThanasLoading}
+                  disabled={!selectedDistrictId || isThanasLoading}
+                  required
+                />
+
+                <RhfInput
+                  name={`${prefix}.landmark`}
+                  label={t("Landmark", "लैंडमार्क")}
+                  placeholder={t("Enter Landmark", "लैंडमार्क दर्ज करें")}
+                  maxLength={50}
+                />
+              </>
+            ) : (
+              <>
+                <RhfInput
+                  name={`${prefix}.addressLine2`}
+                  label={t("Address Line 2", "पता विवरण 2")}
+                  placeholder={t(
+                    "Apartment, suite, landmark",
+                    "अपार्टमेंट, सुइट, लैंडमार्क",
+                  )}
+                  maxLength={50}
+                  className="md:col-span-2"
+                />
+              </>
+            )}
+
+            <RhfInput
+              name={`${prefix}.pincode`}
+              label={t("Pin Code", "पिन कोड")}
+              placeholder="800001"
+              inputClassName="tracking-widest"
+              isNumsOnly
+              required
+              maxLength={6}
+            />
+          </div>
         </div>
-      </div> : null}
+      ) : null}
     </FormSection>
   );
 };
@@ -585,16 +573,12 @@ export default function AddressSection({ t }) {
 
   React.useEffect(() => {
     if (isCrpEqualPerAdd) {
-      setValue(
-        "address.isUrban",
-        Boolean(permanentAddress?.isUrban),
-        { shouldValidate: true },
-      );
-      setValue(
-        "address.addressLine",
-        permanentAddress?.addressLine || "",
-        { shouldValidate: true },
-      );
+      setValue("address.isUrban", Boolean(permanentAddress?.isUrban), {
+        shouldValidate: true,
+      });
+      setValue("address.addressLine", permanentAddress?.addressLine || "", {
+        shouldValidate: true,
+      });
       setValue("address.state", "Bihar", { shouldValidate: true });
       setValue("address.city", "", { shouldValidate: true });
       setValue("address.district", permanentAddress?.district || "", {
@@ -627,11 +611,7 @@ export default function AddressSection({ t }) {
         shouldValidate: true,
       });
     }
-  }, [
-    isCrpEqualPerAdd,
-    JSON.stringify(permanentAddress),
-    setValue,
-  ]);
+  }, [isCrpEqualPerAdd, JSON.stringify(permanentAddress), setValue]);
 
   const sameAddressAction = isBihar ? (
     <label className="flex items-center gap-2 cursor-pointer select-none text-white text-xs sm:text-sm font-normal normal-case bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md transition-colors border border-white/20">
@@ -641,7 +621,7 @@ export default function AddressSection({ t }) {
         onChange={(e) => handleToggleSameAddress(e.target.checked)}
         className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
       />
-      <span>{t("Same as Permanent Address", "स्थायी पते के समान")}</span>
+      <span>{t("Same as Permanent Address", "स्थाई पता के समान")}</span>
     </label>
   ) : null;
 
