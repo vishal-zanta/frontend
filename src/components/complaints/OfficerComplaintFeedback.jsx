@@ -54,25 +54,92 @@ function StarRating({ rating, onRatingChange, editable = true, t }) {
   );
 }
 
+const FEEDBACK_METRICS = [
+  {
+    key: "easeOfRegistering",
+    en: "Ease of registering grievance",
+    hi: "शिकायत दर्ज करने की सरलता",
+  },
+  {
+    key: "portalUserFriendliness",
+    en: "User-friendliness of the portal",
+    hi: "पोर्टल का उपयोग करने में आसानी",
+  },
+  {
+    key: "processingTime",
+    en: "Time taken to process grievance",
+    hi: "शिकायत निस्तारण में लगा समय",
+  },
+  {
+    key: "communicationAndUpdates",
+    en: "Communication and grievance status updates",
+    hi: "संवाद और शिकायत की स्थिति का अपडेट",
+  },
+  {
+    key: "actionTakenForResolution",
+    en: "Action taken for grievance resolution",
+    hi: "शिकायत समाधान के लिए की गई कार्रवाई",
+  },
+  {
+    key: "overallSatisfaction",
+    en: "Overall satisfaction with Sahyog Portal",
+    hi: "सहयोग पोर्टल से समग्र संतुष्टि",
+  },
+];
+
+const getInitialRatings = (existingRating) => {
+  const obj =
+    typeof existingRating === "object" && existingRating !== null
+      ? existingRating
+      : {};
+  return {
+    easeOfRegistering: obj.easeOfRegistering || 0,
+    portalUserFriendliness: obj.portalUserFriendliness || 0,
+    processingTime: obj.processingTime || 0,
+    communicationAndUpdates: obj.communicationAndUpdates || 0,
+    actionTakenForResolution: obj.actionTakenForResolution || 0,
+    overallSatisfaction: obj.overallSatisfaction || 0,
+  };
+};
+
 export default function OfficerComplaintFeedback({
   complaintId,
   existingRating,
+  detailedRating,
   existingFeedback,
   t,
   disabled = false,
 }) {
   const qc = useQueryClient();
-  const [rating, setRating] = useState(existingRating || 0);
+  const [ratings, setRatings] = useState(() =>
+    getInitialRatings(existingRating),
+  );
   const [feedback, setFeedback] = useState(existingFeedback || "");
 
   const isAlreadySubmitted =
-    typeof existingRating === "number" && existingRating > 0;
+    (typeof existingRating === "number" && existingRating > 0) ||
+    (typeof existingRating === "object" &&
+      existingRating !== null &&
+      Object.values(existingRating).some((v) => typeof v === "number" && v > 0)) ||
+    (typeof detailedRating === "object" &&
+      detailedRating !== null &&
+      FEEDBACK_METRICS.some((m) => (detailedRating[m.key] || 0) > 0));
+
+  const allRated = FEEDBACK_METRICS.every((m) => ratings[m.key] > 0);
 
   const mutation = useMutation({
     mutationFn: () =>
       postComplaintFeedback({
         id: complaintId,
-        data: { rating, feedbackText: feedback },
+        data: {
+          easeOfRegistering: ratings.easeOfRegistering,
+          portalUserFriendliness: ratings.portalUserFriendliness,
+          processingTime: ratings.processingTime,
+          communicationAndUpdates: ratings.communicationAndUpdates,
+          actionTakenForResolution: ratings.actionTakenForResolution,
+          overallSatisfaction: ratings.overallSatisfaction,
+          feedbackText: feedback,
+        },
       }),
     onSuccess: () => {
       getSuccessToast(
@@ -88,9 +155,7 @@ export default function OfficerComplaintFeedback({
     },
   });
   useEffect(() => {
-    if (rating !== existingRating) {
-      setRating(existingRating || 0);
-    }
+    setRatings(getInitialRatings(existingRating));
     if (feedback !== existingFeedback) {
       setFeedback(existingFeedback || "");
     }
@@ -99,11 +164,11 @@ export default function OfficerComplaintFeedback({
   const handleSubmit = (e) => {
     e.preventDefault();
     if (disabled) return;
-    if (rating === 0) {
+    if (!allRated) {
       getErrorToast({
         message: t(
-          "Please select a rating before submitting",
-          "कृपया सबमिट करने से पहले रेटिंग चुनें",
+          "Please rate all 6 parameters before submitting",
+          "कृपया सबमिट करने से पहले सभी 6 मानदंडों को रेट करें",
         ),
       });
       return;
@@ -128,12 +193,29 @@ export default function OfficerComplaintFeedback({
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>{t("Feedback Submitted", "प्रतिक्रिया सबमिट की गई")}</span>
           </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-medium text-muted-foreground">
-              {t("Rating:", "रेटिंग:")}
-            </span>
-            <StarRating rating={existingRating} editable={false} t={t} />
-          </div>
+          {detailedRating || (typeof existingRating === "object" && existingRating !== null) ? (
+            <div className="space-y-2">
+              {FEEDBACK_METRICS.map((m, idx) => (
+                <div key={m.key} className="space-y-0.5">
+                  <span className="text-xs font-medium text-muted-foreground block">
+                    {idx + 1}. {t(m.en, m.hi)}
+                  </span>
+                  <StarRating
+                    rating={(detailedRating || existingRating)?.[m.key] || 0}
+                    editable={false}
+                    t={t}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-medium text-muted-foreground">
+                {t("Rating:", "रेटिंग:")}
+              </span>
+              <StarRating rating={existingRating} editable={false} t={t} />
+            </div>
+          )}
           {existingFeedback && (
             <p className="text-xs text-muted-foreground bg-card rounded-lg border border-emerald-100 dark:border-emerald-900 px-3 py-2 italic">
               "{existingFeedback}"
@@ -156,14 +238,22 @@ export default function OfficerComplaintFeedback({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3">
-          <div>
-            <Label className="mb-2 block text-xs font-medium text-muted-foreground">
-              {t(
-                "How satisfied are you with the resolution? *",
-                "आप समाधान से कितने संतुष्ट हैं? *",
-              )}
-            </Label>
-            <StarRating rating={rating} onRatingChange={setRating} editable={!disabled} t={t} />
+          <div className="space-y-2.5">
+            {FEEDBACK_METRICS.map((metric, idx) => (
+              <div key={metric.key} className="space-y-1">
+                <Label className="block text-xs font-medium text-muted-foreground">
+                  {idx + 1}. {t(metric.en, metric.hi)} *
+                </Label>
+                <StarRating
+                  rating={ratings[metric.key]}
+                  onRatingChange={(val) =>
+                    setRatings((prev) => ({ ...prev, [metric.key]: val }))
+                  }
+                  editable={!disabled}
+                  t={t}
+                />
+              </div>
+            ))}
           </div>
 
           <div className="space-y-1.5">
@@ -190,7 +280,7 @@ export default function OfficerComplaintFeedback({
           <Button
             type="submit"
             size="sm"
-            disabled={disabled || rating === 0 || !feedback.trim() || mutation.isPending}
+            disabled={disabled || !allRated || !feedback.trim() || mutation.isPending}
             className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer disabled:cursor-not-allowed"
           >
             {mutation.isPending ? (

@@ -31,6 +31,7 @@ export default function ComplaintActionSection({
   geotaggedImages,
   maxMbAllowed,
   existingRating,
+  detailedRating,
   existingFeedback,
 }) {
   const { t } = useLanguage();
@@ -268,10 +269,12 @@ export default function ComplaintActionSection({
 
       {/* Feedback section when CLOSED - only visible to CCE users */}
       {((currentStatus === "CLOSED" && profiledata?.isCCE) ||
-        existingRating) && (
+        existingRating ||
+        detailedRating) && (
         <OfficerComplaintFeedback
           complaintId={selectedId}
           existingRating={existingRating}
+          detailedRating={detailedRating}
           existingFeedback={existingFeedback}
           t={t}
           disabled={profiledata?.isAdmin}

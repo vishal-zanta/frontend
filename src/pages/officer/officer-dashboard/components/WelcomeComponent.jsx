@@ -23,7 +23,7 @@ export default function WelcomeComponent({ analyticsData, profileId }) {
     `${displayRole} • ${t("State-level overview", "राज्य-स्तरीय अवलोकन")} • ${t("All districts", "सभी जिले")}`
   ) : (
     <>
-      {displayRole} • {t("Officer ID:", "अधिकारी आईडी:")}{" "}
+      {displayRole} • {t("ID:", "आईडी:")}{" "}
       <span className="font-mono text-white">{profile?.userCode || "-"}</span>
       {districtName ? ` • ${districtName}` : ""}
     </>

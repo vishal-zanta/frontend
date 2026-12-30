@@ -30,14 +30,16 @@ export default function StatsCards({
   const total = current.totalAssigned ?? 0;
   const pending = current.pending ?? 0;
   const resolved = current.resolved ?? 0;
+  const closed = current.closed ?? 0;
   const slaBreached =
     current.slaBreachNext48Hours ??
     0;
 
   const slaPercentage =
-   Number( apiData?.withinSlaPercentage) ??  "N/A";
-  const avgResolution = apiData.avgResolution ?? current.avgResolution ?? "14h";
-  const rating = apiData.rating ?? current.rating ?? "4.8/5";
+    current.withinSlaPercentage ?? apiData?.withinSlaPercentage ?? 0;
+  const avgResolution =
+    current.avgResolutionTime ?? apiData.avgResolution ?? current.avgResolution ?? "0h";
+  const rating = current.rating ?? apiData.rating ?? "0";
 
   const totalTrend = getTrendProps(
     current.totalAssigned,
@@ -56,6 +58,13 @@ export default function StatsCards({
   const resolvedTrend = getTrendProps(
     current.resolved,
     previous.resolved,
+    false,
+    t,
+    period,
+  );
+  const closedTrend = getTrendProps(
+    current.closed,
+    previous.closed,
     false,
     t,
     period,
@@ -97,11 +106,19 @@ export default function StatsCards({
         />
         <StatCard
           icon={CheckCircle2}
-          label={t("Resolved", "समाधान की गई")}
+          label={t("Resolved", "निस्तारित")}
           value={resolved}
           color="green"
           onClick={() => navigate("/officer/complaints?filter.status=RESOLVED")}
           {...resolvedTrend}
+        />
+        <StatCard
+          icon={CheckCircle2}
+          label={t("Closed", "निष्पादित")}
+          value={closed}
+          color="slate"
+          onClick={() => navigate("/officer/complaints?filter.status=CLOSED")}
+          {...closedTrend}
         />
         <StatCard
           icon={AlertTriangle}

@@ -411,6 +411,7 @@ export default function ComplaintDetailView({
             geotaggedImages={geotaggedImages}
             maxMbAllowed={maxMbAllowed}
             existingRating={c.rating}
+            detailedRating={c.detailedRating}
             existingFeedback={c.feedbackText}
             updatedAt={c.updatedAt}
           />

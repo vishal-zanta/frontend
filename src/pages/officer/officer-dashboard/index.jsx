@@ -103,10 +103,10 @@ export default function OfficerDashboard() {
           <h3 className="font-bold text-foreground text-xs lg:text-sm">
             {t("Department & Services Assigned", "सौंपे गए विभाग और सेवाएं")}
           </h3>
-          <span className="text-[10px] lg:text-xs text-muted-foreground shrink-0">
+          {/* <span className="text-[10px] lg:text-xs text-muted-foreground shrink-0">
             {t("Officer ID:", "अधिकारी आईडी:")}{" "}
             <OfficerId id={profile?.userCode || "-"} />
-          </span>
+          </span> */}
         </div>
         <div className="flex flex-wrap gap-1.5 lg:gap-2">
           {assignedServices.length > 0 ? (
