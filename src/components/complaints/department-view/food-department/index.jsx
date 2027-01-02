@@ -24,7 +24,7 @@ import {
   useGetFoodBlockOptions,
   useGetFoodPanchayatOptions,
   useGetFoodVillageOptions,
-} from "@/pages/crm/raise-ccm-complaint/department-forms/food-department/hooks";
+} from "@/components/raise-complaint/department-forms/food-department/hooks";
 import { useLanguage } from "@/context/LanguageContext";
 
 const getLabel = (options = [], val, t) => {

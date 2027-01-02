@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import Translate from "@/components/Translate";
+import { usePortalRole } from "@/hooks/usePortalRole";
 
 export default function RhfTextarea({
   name,
@@ -19,6 +20,8 @@ export default function RhfTextarea({
   ...props
 }) {
   const { control } = useFormContext();
+  const { isCitizen } = usePortalRole();
+  const shouldShowTranslate = !isCitizen && isShowTranslate;
 
   return (
     <Controller
@@ -46,13 +49,13 @@ export default function RhfTextarea({
               rows={rows}
               className={cn(
                 error && "border-destructive focus-visible:ring-destructive",
-                isShowTranslate && "pr-10",
+                shouldShowTranslate && "pr-10",
                 inputClassName,
               )}
               {...field}
               {...props}
             />
-            {isShowTranslate && (
+            {shouldShowTranslate && (
               <div className="absolute top-2.5 right-3 flex items-center text-muted-foreground hover:text-foreground">
                 <Translate
                   name={name}

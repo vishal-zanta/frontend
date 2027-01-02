@@ -4,6 +4,13 @@ module.exports = {
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
   	extend: {
+  		boxShadow: {
+  			xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+  			'2xs': '0 1px 1px 0 rgb(0 0 0 / 0.03)'
+  		},
+  		spacing: {
+  			'8.5': '2.125rem'
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',

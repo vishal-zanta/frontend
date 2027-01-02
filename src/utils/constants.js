@@ -75,7 +75,12 @@ export const PREFERRED_LANGUAGE_OPTIONS = [
   { value: "Hindi", label: "हिन्दी (Hindi)" },
 ];
 
-export const IMG_BASE_URL = import.meta.env.VITE_BASE_URL;
+export const IMG_BASE_URL = String(import.meta.env.VITE_BASE_URL || "").replace(
+  /\/?api\/v1\/?$/,
+  "",
+);
+
+export const feedbackStatus = ["CLOSED"];
 
 export const STATUS_ACTIONS = [
   {
@@ -245,6 +250,14 @@ export const getStatusBadgeMeta = (status) => {
       badgeLabel: "Rejected",
       badgeLabelHindi: "अस्वीकृत",
       badgeClass: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
+    };
+  }
+  if (norm === "ESCALATED") {
+    return {
+      badgeLabel: "Escalated",
+      badgeLabelHindi: "अग्रसारित",
+      badgeClass:
+        "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
     };
   }
   if (norm === "FIELD_VISIT") {

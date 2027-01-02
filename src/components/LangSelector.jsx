@@ -10,7 +10,12 @@ import { useLanguage } from "@/context/LanguageContext";
 import { LANGUAGES } from "../utils/constants";
 import clsx from "clsx";
 
-const LangSelector = ({ triggerClassName }) => {
+const LangSelector = ({
+  triggerClassName,
+  className,
+  selectClassname,
+  globeClassname,
+}) => {
   const { lang, setLang } = useLanguage();
   return (
     <Select value={lang} onValueChange={(v) => setLang(v)}>
@@ -18,6 +23,8 @@ const LangSelector = ({ triggerClassName }) => {
         className={clsx(
           "w-28 self-start sm:self-auto bg-background",
           triggerClassName,
+          className,
+          selectClassname,
         )}
       >
         <SelectValue />

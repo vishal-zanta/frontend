@@ -3,7 +3,7 @@ import { StatusBadge } from "@/components/Badges";
 import { MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { maskPhoneNumber } from "@/utils/helpers";
-import { usePostPreCall } from "@/pages/crm/raise-ccm-complaint/department-forms/health-department/hooks";
+import { usePostPreCall } from "@/components/raise-complaint/department-forms/health-department/hooks";
 
 const getLabel = (options = [], val, t) => {
   if (

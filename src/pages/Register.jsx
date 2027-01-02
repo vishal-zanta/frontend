@@ -48,7 +48,7 @@ export default function Register() {
         // localStorage.setItem("usertoken", token);
         setTokenToStorage(token);
       }
-      window.location.href = "/";
+      window.location.href = "/staff-login";
     } catch (err) {
       setError(err.response?.data?.message || err.message || "Invalid verification code");
     } finally {
@@ -135,7 +135,7 @@ export default function Register() {
       footer={
         <>
           Already have an account?{" "}
-          <Link to="/" className="text-primary font-medium hover:underline">
+          <Link to="/staff-login" className="text-primary font-medium hover:underline">
             Log in
           </Link>
         </>

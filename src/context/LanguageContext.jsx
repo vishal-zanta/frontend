@@ -21,14 +21,19 @@ const LanguageContextProvider = ({ children }) => {
   }, []);
 
   const handleSetLang = useCallback((newLang) => {
-    setLang(newLang);
-    sessionStorage.setItem("user-lang", newLang);
+    const normalized =
+      newLang === "en" || newLang === "English" ? "English" : "Hindi";
+    setLang(normalized);
+    sessionStorage.setItem("user-lang", normalized);
   }, []);
 
-  const t = useCallback((en, hi) => (lang === "Hindi" ? hi : en), [lang]);
+  const isHindi = lang === "Hindi" || lang === "hi";
+  const t = useCallback((en, hi) => (isHindi ? hi : en), [isHindi]);
 
   return (
-    <langContext.Provider value={{ lang, setLang: handleSetLang, toggle, t }}>
+    <langContext.Provider
+      value={{ lang, isHindi, setLang: handleSetLang, toggle, t }}
+    >
       {children}
     </langContext.Provider>
   );

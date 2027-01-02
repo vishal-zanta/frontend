@@ -27,11 +27,11 @@ const role = getLatestRole();
     // localStorage.getItem("usertoken") || sessionStorage.getItem("usertoken");
 
   if (!token) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/staff-login" replace />;
   }
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ["auth-profile"],
+    queryKey: ["staff-auth-profile"],
     queryFn: getProfile,
     retry: false,
     gcTime: 0,
@@ -66,7 +66,7 @@ const role = getLatestRole();
     // sessionStorage.removeItem("usertoken");
     deleteTokenFromStorage();
 
-    return <Navigate to="/" replace state={{ redirect: false }} />;
+    return <Navigate to="/staff-login" replace state={{ redirect: false }} />;
   }
   if (!profile?.role) {
     return <RoleSelect handleSetRole={handleSetRole} />;

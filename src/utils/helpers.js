@@ -1,6 +1,7 @@
 import { sidebarSections } from "@/components/Sidebar";
 import moment from "moment";
 import { toast } from "sonner";
+import { IMG_BASE_URL } from "./constants";
 
 export const getSuccessToast = (description) => {
   toast.success(description);
@@ -410,4 +411,29 @@ export const maskIfPhoneNumber = (value) => {
   if (/[A-Za-z\p{Script=Devanagari}]/u.test(str)) return value;
   const digits = str.replace(/\D/g, "");
   return digits.length >= 7 ? maskPhoneNumber(str) : value;
+};
+
+export const getImageUrl = (url) => {
+  if (!url) return "";
+  const combined = IMG_BASE_URL + url;
+  return combined.replace(/([^:]\/)\/+/g, "$1");
+};
+
+export const formatComplaintNumber = (rawInput, prevValue = "") => {
+  if (!rawInput) return "";
+  const cleaned = rawInput.trim().replace(/^BR[\s\-_]*/i, "");
+  const digits = cleaned.replace(/\D/g, "");
+  if (!digits) return "";
+  const cappedDigits = digits.slice(0, 14);
+  if (cappedDigits.length < 4) return cappedDigits;
+  if (cappedDigits.length === 4) {
+    const prevDigits = prevValue.replace(/\D/g, "");
+    const isDeleting =
+      prevValue.endsWith("-") &&
+      cleaned === cappedDigits &&
+      prevDigits.length === 4;
+    if (!isDeleting) return `${cappedDigits}-`;
+    return cappedDigits;
+  }
+  return `${cappedDigits.slice(0, 4)}-${cappedDigits.slice(4)}`;
 };

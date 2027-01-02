@@ -10,12 +10,25 @@ import { SocketProvider } from "@/context/SocketContext";
 import { CallProvider } from "@/context/CallContext";
 import { useAuth } from "@/context/AuthContext";
 import { PERMISSIONS } from "@/utils/constants";
+import CitizenPortalLayout from "@/components/CitizenPortalLayout";
+import { usePortalRole } from "@/hooks/usePortalRole";
 
 export default function PortalLayout({
   children,
   role,
   isHideOverflow = false,
 }) {
+  const { isCitizen: portalIsCitizen } = usePortalRole();
+  const isCitizen = role ? role === "citizen" : portalIsCitizen;
+
+  if (isCitizen) {
+    return <CitizenPortalLayout>{children}</CitizenPortalLayout>;
+  }
+
+  return <StaffPortalLayout role={role}>{children}</StaffPortalLayout>;
+}
+
+function StaffPortalLayout({ children, role }) {
   const [sidebarOpen, setSidebarOpen] = useState(() => {
     if (typeof window !== "undefined") {
       return window.innerWidth >= 1024;

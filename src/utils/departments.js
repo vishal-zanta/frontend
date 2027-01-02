@@ -1,13 +1,16 @@
-import Department104Form from "../pages/crm/raise-ccm-complaint/department-forms/health-department";
-import HealthDepartmentListCard from "@/components/complaints/department-list/health-department"
-import HealthDepartmentViewCard from "@/components/complaints/department-view/health-department"
+import Department104Form from "@/components/raise-complaint/department-forms/health-department";
+import HealthDepartmentListCard from "@/components/complaints/department-list/health-department";
+import HealthDepartmentViewCard from "@/components/complaints/department-view/health-department";
+import CitizenHealthDepartmentView from "@/pages/citizen/track-complaint/department-views/health-department";
 
-import EducationDeptForm from "../pages/crm/raise-ccm-complaint/department-forms/education-department";
-import EduDeptListCard from "@/components/complaints/department-list/education-department"
-import EduDeptViewCard from "@/components/complaints/department-view/education-department"
-import FoodDepartment from "@/pages/crm/raise-ccm-complaint/department-forms/food-department";
+import EducationDeptForm from "@/components/raise-complaint/department-forms/education-department";
+import EduDeptListCard from "@/components/complaints/department-list/education-department";
+import EduDeptViewCard from "@/components/complaints/department-view/education-department";
+import CitizenEducationDepartmentView from "@/pages/citizen/track-complaint/department-views/education-department";
+import FoodDepartment from "@/components/raise-complaint/department-forms/food-department";
 import FoodDeptList from "@/components/complaints/department-list/food-department";
 import FoodDeptView from "@/components/complaints/department-view/food-department";
+import CitizenFoodDeptView from "@/pages/citizen/track-complaint/department-views/food-department";
 
 
 const resolveMultilingualLabel = (
@@ -45,6 +48,7 @@ export let departmentsList = [
     component: Department104Form, // onSuccess(data : formData), isLoading, selectedDept
     listComponent: HealthDepartmentListCard, // data, onClick, isSelected
     viewComponent: HealthDepartmentViewCard, // data
+    citizenViewComponent: CitizenHealthDepartmentView,
     getTableRowData: (data, t, masterData) => {
       const payload = data?.departmentPayload || {};
       const address = payload?.address || {};
@@ -93,6 +97,7 @@ export let departmentsList = [
     component: EducationDeptForm, // onSuccess(data : formData),isLoading, selectedDept
     listComponent: EduDeptListCard,
     viewComponent: EduDeptViewCard,
+    citizenViewComponent: CitizenEducationDepartmentView,
     getTableRowData: (data, t, masterData) => {
       const payload = data?.departmentPayload || {};
       const location = payload?.location || {};
@@ -140,6 +145,7 @@ export let departmentsList = [
     component: FoodDepartment, // onSuccess(data : formData),isLoading, selectedDept
     listComponent: FoodDeptList,
     viewComponent: FoodDeptView,
+    citizenViewComponent: CitizenFoodDeptView,
     getTableRowData: (data, t, masterData) => {
       const payload = data?.departmentPayload || {};
       const typeMatch = masterData?.type?.find(

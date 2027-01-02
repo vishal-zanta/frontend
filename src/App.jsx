@@ -18,6 +18,24 @@ import PageNotFound from "./lib/PageNotFound";
 import ScrollToTop from "./components/ScrollToTop";
 // Page imports
 import PortalHome from "./pages/PortalHome";
+import CitizenPortalHome from "./pages/CitizenPortalHome";
+import CompliantDetails from "./pages/citizen/complaint-details";
+import SahyogVariant2 from "./pages/sahyog-variants/2";
+import SahyogPageVariant1 from "./pages/sahyog-variants/1";
+import SahyogLayout from "./pages/sahyog/layouts/SahyogLayout";
+import SahyogHomePage from "./pages/sahyog/pages/homepage";
+import SahyogNewLayout from "./pages/sahyog/layouts/SahyogNewLayout";
+import Faq from "./pages/sahyog/pages/faq";
+import SivirDates from "./pages/sahyog/pages/sivir-dates";
+import CitizenProtectedRoute from "./components/CitizenProtectedRoute";
+import CitizenDashboard from "./pages/citizen/dashboard";
+import RaiseComplaint from "./pages/citizen/raise-complaint";
+import TrackComplaint from "./pages/citizen/track-complaint";
+import CitizenFeedback from "./pages/citizen/citizen-feedback";
+import CitizenSettings from "./pages/citizen/CitizenSettings";
+import { ProfileProvider } from "./context/ProfileContext";
+import AccessibilityProvider from "./context/AccessibilityContext";
+import { saveVisitor } from "./api/global.api";
 import OfficerDashboard from "./pages/officer/officer-dashboard";
 import OfficerComplaints from "./pages/officer/officer-complaints";
 import CRMDashboard from "./pages/crm/crm-dashboard";
@@ -77,13 +95,21 @@ import OfficerWrapper from "./pages/officer/OfficerWrapper";
 import PortalLayout from "./components/PortalLayout";
 
 const RootLayout = () => {
+  useEffect(() => {
+    saveVisitor().catch(() => {});
+  }, []);
+
   return (
     <>
       <ScrollToTop />
       <AuthProvider>
-        <LanguageContextProvider>
-          <Outlet />
-        </LanguageContextProvider>
+        <ProfileProvider>
+          <AccessibilityProvider>
+            <LanguageContextProvider>
+              <Outlet />
+            </LanguageContextProvider>
+          </AccessibilityProvider>
+        </ProfileProvider>
       </AuthProvider>
     </>
   );
@@ -102,15 +128,87 @@ const router = createBrowserRouter([
     children: [
       {
         path: "",
+        element: <SahyogVariant2 />,
+      },
+      {
+        path: "staff-login",
         element: <PortalHome />,
       },
       {
         path: "login",
-        element: <Navigate to={"/"} replace />,
+        element: <CitizenPortalHome />,
+      },
+      {
+        path: "complaint",
+        element: <CompliantDetails />,
+      },
+      {
+        path: "sahyog-variant",
+        element: <Outlet />,
+        children: [
+          {
+            path: "1",
+            element: <SahyogPageVariant1 />,
+          },
+          {
+            path: "2",
+            element: <SahyogLayout />,
+            children: [
+              {
+                index: true,
+                element: <SahyogHomePage />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: "citizen",
+        element: (
+          <CitizenProtectedRoute>
+            <Outlet />
+          </CitizenProtectedRoute>
+        ),
+        children: [
+          {
+            path: "",
+            element: <CitizenDashboard />,
+          },
+          {
+            path: "raise",
+            element: <RaiseComplaint role="citizen" />,
+          },
+          {
+            path: "track",
+            element: <TrackComplaint role="citizen" />,
+          },
+          {
+            path: "feedback",
+            element: <CitizenFeedback />,
+          },
+          {
+            path: "settings",
+            element: <CitizenSettings />,
+          },
+        ],
       },
       {
         path: "sahyog",
-        element: <Navigate to={"/"} replace />,
+        element: <SahyogNewLayout />,
+        children: [
+          {
+            index: true,
+            element: <Navigate to={"/"} replace />,
+          },
+          {
+            path: "faq",
+            element: <Faq />,
+          },
+          {
+            path: "sivir-dates",
+            element: <SivirDates />,
+          },
+        ],
       },
       
       {

@@ -210,7 +210,7 @@ const STAFF_NOTIFICATIONS = [
       // localStorage.removeItem("cce-lang");
 
       setProfileData(null);
-      navigate(isCRMRef.current ? "/?role=cce" : "/");
+      navigate(isCRMRef.current ? "/staff-login?role=cce" : "/staff-login");
       qc.removeQueries();
     },
     onError: (err) => {
@@ -225,7 +225,7 @@ const STAFF_NOTIFICATIONS = [
       //     localStorage.removeItem("off-lang");
       // localStorage.removeItem("cce-lang");
       setProfileData(null);
-      navigate(isCRMRef.current ? "/?role=cce" : "/");
+      navigate(isCRMRef.current ? "/staff-login?role=cce" : "/staff-login");
       qc.removeQueries();
     },
   });

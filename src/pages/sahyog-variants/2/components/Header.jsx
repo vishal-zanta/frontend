@@ -26,10 +26,8 @@ const Header = () => {
 
   return (
     <header className="wrap header">
-      <a
-        href={citizenBase}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to="/"
         className="brand"
         onClick={() => setMobileMenuOpen(false)}
       >
@@ -45,7 +43,7 @@ const Header = () => {
             {t("Government of Bihar", "बिहार सरकार")}
           </span>
         </div>
-      </a>
+      </Link>
 
       <button
         className="menu-toggle"
@@ -68,48 +66,42 @@ const Header = () => {
         className={mobileMenuOpen ? "is-open" : ""}
         aria-label={t("Main navigation", "मुख्य नेविगेशन")}
       >
-        <a
-          href={`${citizenBase}sahyog/faq`}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/sahyog/faq"
           onClick={() => setMobileMenuOpen(false)}
           data-en="FAQ"
         >
           {t("FAQ", "सामान्य प्रश्न (FAQ)")}
-        </a>
-        <a
-          href={`${citizenBase}sahyog/sivir-dates`}
-          target="_blank"
-          rel="noopener noreferrer"
+        </Link>
+        <Link
+          to="/sahyog/sivir-dates"
           onClick={() => setMobileMenuOpen(false)}
           data-en="Sivir Dates"
         >
           {t("Sivir Dates", "शिविर तिथियां")}
-        </a>
+        </Link>
         <Link
-          to="/"
+          to="/staff-login"
           onClick={() => setMobileMenuOpen(false)}
           data-en="Department login"
         >
           {t("Department login", "विभागीय लॉगिन")}
         </Link>
         <Link
-          to="/?role=cce"
+          to="/staff-login?role=cce"
           onClick={() => setMobileMenuOpen(false)}
           data-en="Citizen Support Login"
         >
           {t("Citizen Support Login", "नागरिक सहायता लॉगिन")}
         </Link>
-        <a
-          href={`${citizenBase}login`}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/login"
           className="login"
           onClick={() => setMobileMenuOpen(false)}
           data-en="Citizen login"
         >
           {t("Citizen login", "नागरिक लॉगिन")}
-        </a>
+        </Link>
         <div className="language nav-language">
           <span className="sr-only">{t("Select Language", "भाषा चुनें")}</span>
           <LangSelector

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { Eye, EyeOff } from "lucide-react";
 import { isAlpha, isValidNumber } from "@/utils/helpers";
 import Translate from "@/components/Translate";
+import { usePortalRole } from "@/hooks/usePortalRole";
 
 export default function RhfInput({
   name,
@@ -28,8 +29,14 @@ export default function RhfInput({
 }) {
   const { control } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
+  const { isCitizen } = usePortalRole();
 
-  const isShowTranslate = type !== "password" && type !=="date" && type!=="email" && !isNumsOnly;
+  const isShowTranslate =
+    !isCitizen &&
+    type !== "password" &&
+    type !== "date" &&
+    type !== "email" &&
+    !isNumsOnly;
   
   const inputType = type === "password" ? (showPassword ? "text" : "password") : type;
   return (

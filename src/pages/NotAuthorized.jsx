@@ -35,7 +35,7 @@ export default function NotAuthorized() {
           </Button>
           <Button
             className="flex-1 gap-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground"
-            onClick={() => navigate("/")}
+            onClick={() => navigate("/staff-login")}
           >
             <Home className="w-4 h-4" /> Home
           </Button>
