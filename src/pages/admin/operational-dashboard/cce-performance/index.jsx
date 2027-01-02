@@ -1,5 +1,5 @@
 import React from "react";
-import { Users, Clock, TrendingUp, Activity } from "lucide-react";
+import { Users, Clock } from "lucide-react";
 import RealTimeStats from "./components/RealTimeStats";
 import InboundCallMetrics from "./components/InboundCallMetrics";
 import StatCard from "@/components/StatCard";

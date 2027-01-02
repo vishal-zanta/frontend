@@ -2,17 +2,13 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import LangSelector from "@/components/LangSelector";
-import { CITIZEN_URL } from "@/utils/constants";
+
 
 const Header = () => {
   const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const citizenBase = CITIZEN_URL
-    ? CITIZEN_URL.endsWith("/")
-      ? CITIZEN_URL
-      : `${CITIZEN_URL}/`
-    : "/";
+
 
   useEffect(() => {
     const handleKeyDown = (e) => {

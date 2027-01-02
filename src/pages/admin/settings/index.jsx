@@ -1,5 +1,4 @@
 import { SectionTitle } from "@/components/ChartCard";
-import PortalLayout from "@/components/PortalLayout";
 import React from "react";
 import FileSizeSections from "@/components/FileSizeSections";
 import { useLanguage } from "@/context/LanguageContext";

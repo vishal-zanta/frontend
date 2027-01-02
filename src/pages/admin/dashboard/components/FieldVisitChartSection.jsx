@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import moment from "moment";
-import { Calendar, MapPin } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { useGetVisitLineGraph, useGetVisitsByDate } from "../query";
 import { ChartCard } from "@/components/ChartCard";
 import { LineChartCard } from "@/components/Charts";

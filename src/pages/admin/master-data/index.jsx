@@ -2,19 +2,16 @@ import React, { useEffect, useState } from "react";
 import {
   Building2,
   Tag,
-  MapPin,
   Globe,
   FileHeart,
   Briefcase,
   Award,
   Key,
 } from "lucide-react";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import DesignationsTab from "./designation";
 import ServicesTab from "./services";
 import ComplaintSourcesTab from "./complaint-sources";
-import DemographyTab from "./demography";
 import GrievenceNatureTab from "./grievence-nature";
 import DepartmentTab from "./departments";
 import SkillSetTab from "./skill-set";

@@ -6,7 +6,6 @@ import {
   WEEKLY_VOLUME,
   MONTHLY_VOLUME,
 } from "@/lib/biharData";
-import PortalLayout from "@/components/PortalLayout";
 import { CCE_ROLES, MAX_LIMIT } from "@/utils/constants";
 import CcePerformanceTab from "@/pages/admin/operational-dashboard/cce-performance";
 import { useLanguage } from "@/context/LanguageContext";

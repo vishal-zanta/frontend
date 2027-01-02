@@ -1,5 +1,10 @@
 import { deleteTokenFromStorage, getTokenFromStorage } from "@/utils/helpers";
 import axios from "axios";
+import {
+  encryptRequestPayload,
+  decryptResponsePayload,
+  shouldSkipEncryption,
+} from "./axios-helpers";
 
 const instance = axios.create({
   baseURL:
@@ -40,7 +45,7 @@ export const deleteCitizenTokenFromStorage = () => {
 };
 
 instance.interceptors.request.use(
-  (config) => {
+  async (config) => {
     const citizenReq =
       isCitizenRequest(config.url || "") || isCitizenPortalPath();
     const token = citizenReq
@@ -48,6 +53,9 @@ instance.interceptors.request.use(
       : getTokenFromStorage() || getCitizenTokenFromStorage();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+    }
+    if (!shouldSkipEncryption(config)) {
+      config.data = await encryptRequestPayload(config.data);
     }
     return config;
   },
@@ -57,10 +65,20 @@ instance.interceptors.request.use(
 );
 
 instance.interceptors.response.use(
-  (response) => {
+  async (response) => {
+    if (response.data?.encrypted === true) {
+      response.data = await decryptResponsePayload(response.data);
+    }
     return response;
   },
-  (err) => {
+  async (err) => {
+    if (err.response?.data?.encrypted === true) {
+      try {
+        err.response.data = await decryptResponsePayload(err.response.data);
+      } catch (decryptErr) {
+        console.error("Failed to decrypt error response:", decryptErr);
+      }
+    }
     if (err.response?.status === 401) {
       const reqUrl = err.config?.url || "";
       if (isCitizenRequest(reqUrl) || isCitizenPortalPath()) {

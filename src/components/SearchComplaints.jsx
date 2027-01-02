@@ -5,13 +5,11 @@ import React, {
   useMemo,
   useCallback,
 } from "react";
-import { MapPin, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import SearchDebounced from "@/components/debounced/SearchDebounced";
-import { StatusBadge } from "@/components/Badges";
-import { SLATimer } from "@/components/complaints/ComplaintDetailHeader";
 import {
   useGetComplaintsOfOfiicer,
   useGetComplaintsForCCEandAdminInfinite,

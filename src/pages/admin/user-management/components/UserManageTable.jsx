@@ -7,7 +7,6 @@ import {
   CCE_ROLES,
   PERMISSIONS,
   ADMIN_ROLES,
-  CCE_ONLY_ROLES,
 } from "@/utils/constants";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";

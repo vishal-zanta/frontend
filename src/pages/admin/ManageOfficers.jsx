@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Plus, Search, Pencil, Trash2, Check, X } from "lucide-react";
 import { OFFICERS, DISTRICTS, SERVICES } from "@/lib/biharData";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

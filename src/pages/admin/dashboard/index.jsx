@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import PortalLayout from "@/components/PortalLayout";
-import { DASHBOARD_KPIS } from "@/lib/biharData";
 import StatsBoxes from "./components/StatsBoxes.jsx";
 import VolumeAndCategorySection from "./components/VolumeAndCategorySection";
 import MapAndDistrictSection from "./components/MapAndDistrictSection";
@@ -12,9 +10,6 @@ import { useGetDashboardData } from "./query";
 import LoaderErrWrapper from "@/components/LoaderErrWrapper";
 import { useLanguage } from "@/context/LanguageContext";
 import TimeRangeFilter from "@/components/TimeRangeFilter";
-import { MAX_LIMIT } from "@/utils/constants";
-import useGetRoles from "@/hooks/query/useGetRoles";
-import { useGetUsers } from "@/pages/admin/user-management/hooks";
 import BlockWiseSection from "./components/BlockWiseSection.jsx";
 import FieldVisitChartSection from "./components/FieldVisitChartSection.jsx";
 import moment from "moment";

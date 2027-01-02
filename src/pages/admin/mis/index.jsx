@@ -11,7 +11,6 @@ import {
   FileCheck,
   Loader2,
 } from "lucide-react";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,7 +26,7 @@ import StatCard from "@/components/StatCard";
 import { jsPDF } from "jspdf";
 import { useGetMisReports, useGetMisStats } from "./hooks";
 import { useGetDistricts } from "../master-data/hooks";
-import { MAX_LIMIT, PERMISSIONS } from "@/utils/constants";
+import { PERMISSIONS } from "@/utils/constants";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import DistrictSummaryTable from "./components/DistrictSummaryTable";

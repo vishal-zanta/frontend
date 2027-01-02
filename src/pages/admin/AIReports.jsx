@@ -15,15 +15,12 @@ import {
   CATEGORY_DISTRIBUTION,
   HOTSPOTS,
   AI_PREDICTIONS,
-  DISTRICT_WISE,
 } from "@/lib/biharData";
-import PortalLayout from "@/components/PortalLayout";
 import { ChartCard, SectionTitle } from "@/components/ChartCard";
 import {
   LineChartCard,
   PieChartCard,
   BarChartCard,
-  ScatterChartCard,
   AreaChartCard,
 } from "@/components/Charts";
 import ComplaintMap from "@/components/ComplaintMap";

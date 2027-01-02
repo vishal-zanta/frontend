@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { X, Search, BookOpen, Plus, Minus, Loader2 } from "lucide-react";
+import { X, Search, BookOpen, Loader2 } from "lucide-react";
 import Markdown from "react-markdown";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";

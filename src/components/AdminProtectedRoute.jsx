@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { getProfile } from "../api/auth.api";
 import FullScreenLoader from "./FullScreenLoader";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import RoleSelect from "../pages/RoleSelect";
 import {deleteTokenFromStorage, getTokenFromStorage} from "../utils/helpers";
 const getLatestRole = () => {

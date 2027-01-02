@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "@/components/Sidebar";
 import TopBar from "@/components/TopBar";
-import Chatbot from "@/components/Chatbot";
 import ChatWidget from "@/components/chats";
 import CallPill from "@/pages/crm/incoming-calls/CallPill";
 import clsx from "clsx";

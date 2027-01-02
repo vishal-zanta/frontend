@@ -1,5 +1,4 @@
 import React from "react";
-import { Badge } from "@/components/ui/badge";
 import { FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 

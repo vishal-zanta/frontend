@@ -10,7 +10,6 @@ import {
   getRepeatCaller,
 } from "./constants";
 import CallCardWrapper from "./components/CallCardWrapper";
-import CallerQuickInfo from "./components/CallerQuickInfo";
 import CallerHistoryTable from "./components/CallerHistoryTable";
 import CallerComplaintHistory from "./components/CallerComplaintHistory";
 import OutboundDialPanel from "./components/OutboundDialPanel";

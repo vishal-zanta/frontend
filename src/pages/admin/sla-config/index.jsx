@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Plus, X, Check, AlertTriangle } from "lucide-react";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import { Button } from "@/components/ui/button";
 import LoaderErrWrapper from "@/components/LoaderErrWrapper";

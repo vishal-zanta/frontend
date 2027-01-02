@@ -1,7 +1,6 @@
 import React from "react";
 import { Pencil, Trash2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function GrievenceCards({ rawItems = [], setDialog }) {

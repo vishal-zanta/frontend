@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Save, Check, Lock, Eye, Edit, Users, User } from "lucide-react";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

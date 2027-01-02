@@ -8,14 +8,8 @@ import {
 } from "./operational-dashboard/hooks";
 import { useGetDistricts } from "./master-data/hooks";
 import {
-  PERFORMANCE_DATA,
   ULB_INTELLIGENCE,
-  ESCALATION_DATA,
-  ESCALATION_BY_CATEGORY,
-  AGING_ANALYSIS,
-  OFFICER_RANKING,
 } from "@/lib/biharData";
-import PortalLayout from "@/components/PortalLayout";
 import StatCard from "@/components/StatCard";
 import { ChartCard, SectionTitle } from "@/components/ChartCard";
 import { BarChartCard, PieChartCard } from "@/components/Charts";

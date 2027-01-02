@@ -2,8 +2,6 @@ import React, { useState } from "react";
 import moment from "moment";
 import { Link } from "react-router-dom";
 import { Navigation, FileSpreadsheet } from "lucide-react";
-import PortalLayout from "@/components/PortalLayout";
-import { OfficerId } from "@/components/ComplaintDetailDialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import AssignedComplaintsTable from "./components/AssignedComplaintsTable";

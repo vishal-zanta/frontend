@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from "react";
 import { Shield, UserPlus } from "lucide-react";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import { Button } from "@/components/ui/button";
 import SearchDebounced from "@/components/debounced/SearchDebounced";

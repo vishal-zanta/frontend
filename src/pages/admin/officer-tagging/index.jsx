@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Plus } from "lucide-react";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import { Button } from "@/components/ui/button";
 import SearchDebounced from "@/components/debounced/SearchDebounced";

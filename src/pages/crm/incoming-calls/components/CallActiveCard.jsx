@@ -4,21 +4,15 @@ import {
   Phone,
   PhoneOff,
   User,
-  AlertTriangle,
   PhoneForwarded,
   Pause,
   Play,
-  Mic,
-  MicOff,
-  PhoneOutgoing,
   FileText,
-  Circle,
   Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCall } from "@/context/CallContext";
-import { formatDuration } from "../constants";
 import { maskPhoneNumber, maskIfPhoneNumber } from "@/utils/helpers";
 import CallTimer from "./CallTimer";
 import ExtraCallIcons from "./ExtraCallIcons";

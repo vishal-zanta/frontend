@@ -1,4 +1,3 @@
-import PortalLayout from "@/components/PortalLayout";
 import React from "react";
 import MyTable from "@/components/MyTable";
 import {

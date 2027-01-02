@@ -6,7 +6,6 @@ import {
   Search,
   Users,
   FileBarChart,
-  ShieldCheck,
   Building2,
   Phone,
   Workflow,

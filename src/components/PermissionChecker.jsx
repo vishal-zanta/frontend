@@ -1,5 +1,4 @@
 import React from "react";
-import { Navigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import FullScreenLoader from "./FullScreenLoader";
 import NotAuthorized from "../pages/NotAuthorized";

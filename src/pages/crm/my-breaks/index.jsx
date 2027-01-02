@@ -1,15 +1,8 @@
 import React, { useState, useMemo } from "react";
-import { Clock, Calendar, Search, FileSpreadsheet } from "lucide-react";
-import PortalLayout from "@/components/PortalLayout";
+import { FileSpreadsheet } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+
+
 import { useLanguage } from "@/context/LanguageContext";
 import { SectionTitle } from "@/components/ChartCard";
 import MyTable from "@/components/MyTable";

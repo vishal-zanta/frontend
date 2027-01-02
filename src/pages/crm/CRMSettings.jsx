@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Bell, Globe, Save, Check } from "lucide-react";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";

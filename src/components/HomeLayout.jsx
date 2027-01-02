@@ -1,5 +1,5 @@
 import React from "react";
-import { PORTAL_META, DASHBOARD_KPIS } from "@/lib/biharData";
+import { PORTAL_META } from "@/lib/biharData";
 import { useLanguage } from "@/context/LanguageContext";
 import "@/pages/sahyog-variants/2/sahyog-variation-2.css";
 import Header from "@/pages/sahyog-variants/2/components/Header";

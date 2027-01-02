@@ -1,5 +1,4 @@
 import React from "react";
-import { PhoneCall, Users, Clock, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function CallStatsCards({ headers = [], body = [] }) {

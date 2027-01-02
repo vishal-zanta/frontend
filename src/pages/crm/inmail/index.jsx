@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
 import moment from "moment";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { useNavigate } from "react-router-dom";

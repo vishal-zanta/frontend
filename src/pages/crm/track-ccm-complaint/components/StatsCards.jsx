@@ -3,9 +3,6 @@ import {
   Inbox,
   UserCheck,
   UserX,
-  Clock,
-  CheckCircle2,
-  AlertTriangle,
 } from "lucide-react";
 import StatCard from "@/components/StatCard";
 import { useLanguage } from "@/context/LanguageContext";

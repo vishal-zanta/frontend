@@ -1,8 +1,5 @@
 import React, { useState } from "react";
-import { FileText, Building2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { ComplaintId } from "@/components/ComplaintDetailDialog";
-import { StatusBadge, PriorityBadge } from "@/components/Badges";
+import { FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCall } from "@/context/CallContext";
 import ComplaintList from "@/components/complaints/ComplaintList";

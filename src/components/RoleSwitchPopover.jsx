@@ -5,9 +5,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useNavigate } from "react-router-dom";
 import { getRouteAfterLogin, getErrorToast } from "@/utils/helpers";
 import { RolesList } from "@/pages/RoleSelect";
-import { Badge } from "@/components/ui/badge";
-import FullScreenLoader from "./FullScreenLoader";
-import { createPortal } from "react-dom";
 
 export default function RoleSwitchPopover() {
   const { profile, setProfile, profiledata, setNewPath } = useAuth();

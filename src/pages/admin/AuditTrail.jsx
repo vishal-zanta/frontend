@@ -12,7 +12,6 @@ import {
   MapPin,
 } from "lucide-react";
 import { AUDIT_TRAIL } from "@/lib/biharData";
-import PortalLayout from "@/components/PortalLayout";
 import { ComplaintId } from "@/components/ComplaintDetailDialog";
 import { SectionTitle } from "@/components/ChartCard";
 import { Button } from "@/components/ui/button";

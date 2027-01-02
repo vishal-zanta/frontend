@@ -1,5 +1,5 @@
 import React from "react";
-import { Pencil, Trash2, Clock, MapPin, CheckCircle } from "lucide-react";
+import { Pencil, Trash2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/context/LanguageContext";

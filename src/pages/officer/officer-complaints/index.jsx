@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import PortalLayout from "@/components/PortalLayout";
 
 // Imported modular components
 import StatsCards from "../officer-dashboard/components/StatsCards";
@@ -11,7 +10,6 @@ import { ArrowLeft } from "lucide-react";
 import useIsMobile from "@/hooks/useIsMobile";
 import { useLanguage } from "@/context/LanguageContext";
 import useSelectExternalDepartment from "@/hooks/useSelectExternalDepartment";
-import ExternalComplaintView from "@/components/complaints/department-view";
 
 export default function OfficerComplaints() {
   const { t } = useLanguage();

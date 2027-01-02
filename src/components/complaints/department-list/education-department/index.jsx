@@ -1,11 +1,9 @@
 import React from "react";
 import { StatusBadge, TypeBadge, SourceBadge } from "@/components/Badges";
 import {
-  MapPin,
   Phone,
   User,
   CalendarDays,
-  GraduationCap,
   UserX,
 } from "lucide-react";
 import moment from "moment";

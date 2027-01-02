@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Mail, Eye, Calendar, User, ExternalLink, Clock } from "lucide-react";
+import { Mail, Eye, Calendar } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useGetInmailById } from "@/hooks/query/useGetInmails";
 import InmailPreviewDialog from "@/pages/crm/inmail/components/InmailPreviewDialog";

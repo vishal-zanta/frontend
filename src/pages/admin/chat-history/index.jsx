@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { SectionTitle } from "@/components/ChartCard";
-import PortalLayout from "@/components/PortalLayout";
 import { useLanguage } from "@/context/LanguageContext";
 import usePagination from "@/hooks/usePagination";
 import { useGetChats } from "@/hooks/query/useGetChats";

@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from "react";
 import moment from "moment";
-import PortalLayout from "@/components/PortalLayout";
 import { SectionTitle } from "@/components/ChartCard";
 import MyTable from "@/components/MyTable";
 import Pagination from "@/components/Pagination";
